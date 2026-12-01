@@ -5,7 +5,39 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { inspectSdk, fixtureBindings, inspectProvider, appEnvironment } = require("./android-readiness.cjs");
+const { inspectSdk, inspectDevices, collectReadiness, fixtureBindings, inspectProvider, appEnvironment } = require("./android-readiness.cjs");
+
+test("ADB authorization is explicit and diagnostics never publish device serials", () => {
+  const output = "List of devices attached\nprivate-device-serial unauthorized transport_id:1\nsecond-private-serial offline\n";
+  assert.equal(inspectDevices(output).status, "BLOCKED");
+  assert.equal(inspectDevices(output).unauthorized, 1);
+  assert.equal(inspectDevices(output).offline, 1);
+  assert.equal(JSON.stringify(inspectDevices(output)).includes("private"), false);
+  assert.equal(inspectDevices("serial device product:test").status, "PASS");
+  assert.equal(inspectDevices("serial device", false).status, "BLOCKED");
+});
+
+test("authorized physical device is an alternative to an absent AVD and enumeration is opt-in", t => {
+  const directory = temporary(t);
+  for (const entry of ["platforms/android-37.0", "build-tools/37.0.0", "ndk/27.1.12297006", "platform-tools"]) fs.mkdirSync(path.join(directory, entry), { recursive: true });
+  fs.writeFileSync(path.join(directory, "platform-tools/adb"), "");
+  let queries = 0;
+  const run = (_file, args) => {
+    if (args[0] === "devices") { queries++; return { ok: true, output: "serial device" }; }
+    if (args[0] === "-accel-check") return { ok: true, output: "accel:\n0\nWHPX(10.0) is installed and usable." };
+    if (args[0] === "-list-avds") return { ok: true, output: "" };
+    if (args[0] === "-version" && _file.includes("java")) return { ok: true, output: 'java version "21.0.2"' };
+    return { ok: true, output: "Version 37.0.0\nAndroid emulator version 36.5.11.0" };
+  };
+  const options = { env: { ANDROID_HOME: directory, EXPO_NO_DOTENV: "1" }, platform: "linux", run };
+  assert.equal(collectReadiness(options).target.status, "BLOCKED");
+  assert.equal(queries, 0);
+  const result = collectReadiness({ ...options, enumerateDevices: true });
+  assert.equal(result.target.status, "PASS");
+  assert.equal(result.target.source, "AUTHORIZED_ADB_TARGET");
+  assert.equal(result.emulator.status, "BLOCKED");
+  assert.equal(result.emulator.acceleration.windowsHypervisorDetected, true);
+});
 
 function temporary(t) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "uxi13b-android-"));

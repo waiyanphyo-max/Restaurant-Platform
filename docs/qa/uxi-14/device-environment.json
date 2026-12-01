@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-11-24T15:02:25.208Z",
+  "status": "PASS",
+  "target": "AUTHORIZED_PHYSICAL_ANDROID",
+  "androidRelease": "16",
+  "sdk": 36,
+  "physicalPixels": {
+    "width": 1080,
+    "height": 2396
+  },
+  "densityDpi": 450,
+  "initialFontScale": 1,
+  "systemImagePackages": 0,
+  "avds": 0,
+  "acceleration": "WHPX installed and usable",
+  "virtualizationSettingsChanged": false,
+  "certificateStoresChanged": false,
+  "deviceSerialOmitted": true,
+  "installedAcceptance": "NOT RUN"
+}

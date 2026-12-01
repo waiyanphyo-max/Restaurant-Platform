@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-11-25T07:39:00.491Z",
+  "status": "PASS",
+  "acceptanceClass": "read-only-android-font-scale-setting",
+  "fontScale": 1,
+  "settingsChanged": false,
+  "boundary": "Current system setting read; no 200% rendering or screen-reader acceptance implied"
+}

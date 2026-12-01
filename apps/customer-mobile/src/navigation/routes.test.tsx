@@ -7,7 +7,7 @@ const harness = vi.hoisted(() => ({
   params: {} as { destination?: string | string[] },
   account: { state: { status: "ready" }, editingAddress: null as null | { id: string }, reload: vi.fn(), dismissOnboarding: vi.fn() },
   replace: vi.fn(), navigate: vi.fn()
-  , checkoutStatus: "idle", fontScale: 1, count: 0
+  , checkoutStatus: "idle", fontScale: 1, count: 0, primary: "#2457a7"
 }));
 vi.mock("react-native", () => ({ Image: "Image", KeyboardAvoidingView: "KeyboardAvoidingView", ScrollView: "ScrollView", Pressable: "Pressable", Text: "Text", View: "View", useWindowDimensions: () => ({ fontScale: harness.fontScale }), StyleSheet: { create: (value: unknown) => value } }));
 vi.mock("react-native-safe-area-context", () => ({ SafeAreaView: "SafeAreaView" }));
@@ -24,7 +24,7 @@ vi.mock("../features/checkout/CheckoutProvider", () => ({ CustomerCheckoutProvid
   useCustomerCheckout: () => ({ state: { status: harness.checkoutStatus } }) }));
 vi.mock("../i18n", () => ({ useCustomerText: () => (english: string) => english, queryStateLabel: (state: string) => state }));
 vi.mock("../features/addresses/AddressScreen", () => ({ AddressScreen: "AddressScreen" }));
-vi.mock("../components/ui", () => ({ Page: "Page", StateView: "StateView", useUiTheme: () => resolveThemeTokens({ primaryColor: "#2457a7" }) }));
+vi.mock("../components/ui", () => ({ Page: "Page", StateView: "StateView", useUiTheme: () => resolveThemeTokens({ primaryColor: harness.primary }) }));
 vi.mock("../branding/RuntimeBrandingProvider", () => ({ useRuntimeBranding: () => ({ displayName: "Current Restaurant", logoUrl: "https://media.example.test/current.png" }) }));
 vi.mock("../tenant", () => ({ readEmbeddedTenant: () => ({ branding: { displayName: "Configured Restaurant", primaryColor: "#2457a7" } }) }));
 
@@ -42,7 +42,7 @@ describe("restaurant-locked customer navigation", () => {
   beforeEach(() => {
     harness.auth = { status: "signed_in", userId: "customer-a" }; harness.pathname = "/home";
     harness.params = {};
-    harness.checkoutStatus = "idle"; harness.fontScale = 1; harness.count = 0;
+    harness.checkoutStatus = "idle"; harness.fontScale = 1; harness.count = 0; harness.primary = "#2457a7";
     harness.account.state = { status: "ready" }; harness.account.editingAddress = null;
     harness.account.reload.mockReset(); harness.account.dismissOnboarding.mockReset(); harness.replace.mockReset(); harness.navigate.mockReset();
   });
@@ -71,6 +71,29 @@ describe("restaurant-locked customer navigation", () => {
     expect(tabs.find(tab => tab.props.accessibilityLabel === "Menu")?.props.accessibilityState).toEqual({ selected: true });
     expect(tabs.some(tab => tab.props.accessibilityLabel === "Cart · 7")).toBe(true);
     expect(tabs.every(tab => (tab.props.style as Record<string, unknown>[]).some(style => style.minWidth === 128))).toBe(true);
+  });
+
+  it.each(["#A51D22", "#234D3C"])("preserves opaque PNG pictograms while %s colors the selected tab and label", primary => {
+    harness.primary = primary; harness.pathname = "/menu";
+    const color = resolveThemeTokens({ primaryColor: primary }).color;
+    const navigation = elements(StoreLayout()).find(item => typeof item.type === "function")!;
+    const tabs = elements((navigation.type as () => ReactNode)()).filter(item => item.props.accessibilityRole === "tab");
+    expect(tabs).toHaveLength(5);
+    for (const tab of tabs) {
+      const image = elements(tab).find(item => item.type === "Image")!;
+      const iconStyle = Object.assign({}, ...[image.props.style].flat()) as Record<string, unknown>;
+      expect(image.props.source).toBeTruthy();
+      expect(image.props).toMatchObject({ accessible: false, resizeMode: "contain" });
+      expect(iconStyle).toMatchObject({ width: 24, height: 24 });
+      // The exported RGBA icons are fully opaque. Native tintColor would fill
+      // their entire rectangle, as reproduced on installed Android.
+      expect(iconStyle).not.toHaveProperty("tintColor");
+      const selected = (tab.props.accessibilityState as { selected: boolean }).selected;
+      expect(tab.props.style).toEqual(expect.arrayContaining([expect.objectContaining({ backgroundColor: selected ? color.secondary : color.surface })]));
+      const label = elements(tab).find(item => item.type === "Text")!;
+      expect(label.props.style).toEqual(expect.arrayContaining([expect.objectContaining({ color: selected ? color.onSecondary : color.foregroundMuted })]));
+    }
+    expect(tabs.find(tab => tab.props.accessibilityLabel === "Menu")?.props.accessibilityState).toEqual({ selected: true });
   });
 
   it.each(["uncertain", "created", "recovery_pending", "unrecorded"].flatMap(status =>

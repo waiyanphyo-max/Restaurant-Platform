@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "step": "DEBUG_INSTALL_AND_LAUNCH_COMMANDS",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+  "boundary": "Package path and launch commands succeeded. Start matching Metro; UI/Auth/business/device/provider acceptance still requires observation.",
+  "deviceSerialOmitted": true
+}

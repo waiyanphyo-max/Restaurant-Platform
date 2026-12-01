@@ -20,7 +20,8 @@ function MediaSlot({ url, label, hero }: { url?: string; label: string; hero: bo
     {url && state !== "failed" ? <Image source={{ uri: url }} resizeMode="cover" accessibilityLabel={label}
       style={styles.image} onLoad={() => setState("ready")} onError={() => setState("failed")} /> :
       <View style={styles.fallback} accessible accessibilityLabel={`${label} · ${t("Photo unavailable", "ဓာတ်ပုံ မရရှိပါ")}`}>
-        <Image source={foodIcon} accessible={false} style={[styles.icon, { tintColor: color.foregroundMuted }]} />
+        {/* Preserve the opaque PNG's pictogram instead of tinting its entire rectangle. */}
+        <Image source={foodIcon} accessible={false} style={styles.icon} />
         {hero ? <Body tone="muted">{t("Photo unavailable", "ဓာတ်ပုံ မရရှိပါ")}</Body> : null}
       </View>}
     {url && state === "loading" ? <ActivityIndicator style={styles.loading} color={color.foregroundMuted}

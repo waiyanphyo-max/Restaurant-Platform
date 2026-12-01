@@ -1,0 +1,45 @@
+{
+  "sourceVerificationDate": "2026-11-26",
+  "reviewCheckpointDate": "2026-11-28",
+  "timezone": "Asia/Bangkok",
+  "finding": "UXI14-V02",
+  "sourceFix": "PASS",
+  "installedRecheck": "BLOCKED",
+  "installedBlockerEvidence": "native-device-transport-blocker.json",
+  "installedBoundary": "No post-HMR food-fallback capture obtained. ADB diagnostics timed out and the current device list is empty; do not claim corrected native artwork yet",
+  "reproduction": {
+    "customerInstalled": "Solid grey fallback square observed on Home/Menu/Product before the fix",
+    "evidence": ["native-customer-2026-11-26T15-51-49-316Z-customer-c01-menu.json", "native-customer-2026-11-26T15-52-12-294Z-customer-c02-product-required.json"],
+    "operationsInstalled": "NOT RUN; matching CounterProductMedia source contract inspected",
+    "cause": "Image.tintColor colors the complete rectangle of a fully opaque 24x24 RGBA food.png",
+    "unchangedAssetSha256BothApps": "86362c0599c42ec601d6bea07add1dc2ab056678a52f3cfe1d33b21a2382a017",
+    "minimumAlpha": 255,
+    "maximumAlpha": 255
+  },
+  "change": "Removed only the native tintColor from the existing food fallback Image in both components; original bitmap, URL validation, loading/error handling, slot dimensions and accessible unavailable-photo labels retained",
+  "changedSourceFiles": ["apps/customer-mobile/src/components/FoodMedia.tsx", "apps/operations-mobile/src/features/operations/CounterProductMedia.tsx"],
+  "changedTestFiles": ["apps/customer-mobile/src/components/FoodMedia.test.tsx", "apps/operations-mobile/src/features/operations/counter-product-media.test.tsx"],
+  "assetsChanged": false,
+  "dependenciesChanged": false,
+  "nativeConfigurationOrApplicationIdsChanged": false,
+  "tests": [
+    { "command": "npm exec -w @restaurant-platform/customer-mobile -- vitest run src/components/FoodMedia.test.tsx", "status": "PASS", "exitCode": 0, "tests": 6, "failures": 0, "skipped": 0 },
+    { "command": "npm exec -w @restaurant-platform/operations-mobile -- vitest run src/features/operations/counter-product-media.test.tsx", "status": "PASS", "exitCode": 0, "tests": 5, "failures": 0, "skipped": 0 }
+  ],
+  "targetedCasesExecuted": 11,
+  "newRegressionCases": 4,
+  "typecheck": { "command": "npm run typecheck -w @restaurant-platform/customer-mobile -w @restaurant-platform/operations-mobile", "status": "PASS", "exitCode": 0 },
+  "lint": { "command": "npm exec -- eslint <the two changed media components and their two test files>", "files": 4, "status": "PASS", "exitCode": 0 },
+  "staging": {
+    "status": "PASS",
+    "fourOwnedDirectories": ["operations-uZPzeB", "operations-7hmfPc", "customer-iRDhQd", "customer-vIeJNF"],
+    "ownershipAndOldOrReviewedSourceGuard": true,
+    "unreviewedChangesOverwritten": false,
+    "customerOperatorSafeForHmrSignalReceived": true,
+    "customerSourceSha256": "751bd76495893ce6bd63a515e7b19aa98ded9521d52c37486c87bcb97804bfc1",
+    "operationsSourceSha256": "7bf967ad7c9cf9501a09f0b0632ce36afc5873826890d6a5cd42880ed189913b",
+    "metroRestartByReviewer": false,
+    "deviceInputByReviewer": false
+  },
+  "boundary": "Focused source checks passed. Installed recheck remains blocked. Existing full root/Maven/PG17/web/export suites were not rerun and their counts are not combined with these incremental cases"
+}

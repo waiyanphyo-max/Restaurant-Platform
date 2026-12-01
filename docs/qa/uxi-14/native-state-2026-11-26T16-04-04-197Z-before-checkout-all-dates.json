@@ -1,0 +1,337 @@
+{
+  "milestone": "UXI-14",
+  "acceptanceClass": "INDEPENDENT_LOCAL_AUTH_SPRING_READS",
+  "status": "PASS",
+  "mode": "snapshot",
+  "capturedAt": "2026-11-26T16:04:04.197Z",
+  "businessMethods": [
+    "GET"
+  ],
+  "springRequests": 19,
+  "privacy": "No emails, phones, addresses, credentials, tokens or request keys serialized",
+  "tenants": [
+    {
+      "label": "A",
+      "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+      "currency": "MMK",
+      "theme": {
+        "revision": 2,
+        "palette": {
+          "primaryColor": "#A51D22",
+          "secondaryColor": "#F4EEDD",
+          "backgroundColor": "#FFFFFF"
+        }
+      },
+      "products": [
+        {
+          "id": "b68fd956-33c0-49ed-b61b-2e49a4c9e5fc",
+          "price": 4500,
+          "available": true,
+          "trackStock": true,
+          "stockQuantity": 17,
+          "variants": [
+            {
+              "id": "65f08427-adea-443f-a0ae-5864f436076e",
+              "price": 6600,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "orderCount": 3,
+      "orders": [
+        {
+          "id": "ef971b84-5014-4b18-85ee-96d044221514",
+          "orderType": "DELIVERY",
+          "orderChannel": "CUSTOMER_APP",
+          "status": "COMPLETED",
+          "subtotal": 7100,
+          "deliveryFee": 1000,
+          "totalAmount": 8100,
+          "createdAt": "2026-11-24T15:17:39.941301Z",
+          "availableActions": [],
+          "items": [
+            {
+              "id": "d1b959d2-0ad0-46a1-b8b3-aaba14a79b85",
+              "productId": "b68fd956-33c0-49ed-b61b-2e49a4c9e5fc",
+              "variantId": "65f08427-adea-443f-a0ae-5864f436076e",
+              "quantity": 1,
+              "unitPrice": 6600,
+              "subtotal": 7100,
+              "modifiers": [
+                {
+                  "id": "822f516f-7ce9-4b6b-996d-257ed49ec1a9",
+                  "modifierOptionId": "8322a11b-fdef-4afb-9aed-99ecb0ca7a0f",
+                  "quantity": 1,
+                  "additionalPrice": 500
+                }
+              ]
+            }
+          ],
+          "payments": [
+            {
+              "id": "987c4ef7-e7be-4189-91fa-7e354aa3a122",
+              "orderId": "ef971b84-5014-4b18-85ee-96d044221514",
+              "method": "CASH_ON_DELIVERY",
+              "status": "PAID",
+              "amount": 8100,
+              "paidAt": "2026-11-24T15:17:40.895159Z",
+              "createdAt": "2026-11-24T15:17:39.963941Z"
+            }
+          ]
+        },
+        {
+          "id": "83760f24-c3e1-4fa4-9c9a-0e4d910f15d0",
+          "orderType": "DINE_IN",
+          "orderChannel": "TABLE_QR",
+          "status": "PENDING",
+          "subtotal": 7000,
+          "deliveryFee": 0,
+          "totalAmount": 7000,
+          "createdAt": "2026-11-24T15:17:11.72905Z",
+          "availableActions": [
+            "ACCEPT",
+            "CANCEL"
+          ],
+          "items": [
+            {
+              "id": "6ac3e9a3-315f-42ca-afa4-f84be9b9e634",
+              "productId": "b68fd956-33c0-49ed-b61b-2e49a4c9e5fc",
+              "variantId": "65f08427-adea-443f-a0ae-5864f436076e",
+              "quantity": 1,
+              "unitPrice": 6500,
+              "subtotal": 7000,
+              "modifiers": [
+                {
+                  "id": "a9429cd1-015b-4dda-ad08-55384b60d4f0",
+                  "modifierOptionId": "8322a11b-fdef-4afb-9aed-99ecb0ca7a0f",
+                  "quantity": 1,
+                  "additionalPrice": 500
+                }
+              ]
+            }
+          ],
+          "payments": [
+            {
+              "id": "5c8e1097-15df-48f8-aa2d-b0b75833d481",
+              "orderId": "83760f24-c3e1-4fa4-9c9a-0e4d910f15d0",
+              "method": "CASH_AT_COUNTER",
+              "status": "PENDING",
+              "amount": 7000,
+              "paidAt": null,
+              "createdAt": "2026-11-24T15:17:11.759341Z"
+            }
+          ]
+        },
+        {
+          "id": "f7384048-253b-4265-ae64-1fd77b59a0bb",
+          "orderType": "TAKEAWAY",
+          "orderChannel": "COMMON_QR",
+          "status": "PENDING",
+          "subtotal": 7000,
+          "deliveryFee": 0,
+          "totalAmount": 7000,
+          "createdAt": "2026-11-24T15:17:10.440404Z",
+          "availableActions": [
+            "ACCEPT",
+            "CANCEL"
+          ],
+          "items": [
+            {
+              "id": "2bd2af4d-f8b6-481a-ba0f-4d40e782d768",
+              "productId": "b68fd956-33c0-49ed-b61b-2e49a4c9e5fc",
+              "variantId": "65f08427-adea-443f-a0ae-5864f436076e",
+              "quantity": 1,
+              "unitPrice": 6500,
+              "subtotal": 7000,
+              "modifiers": [
+                {
+                  "id": "db943528-af2f-46a2-8fff-c1984503d2cb",
+                  "modifierOptionId": "8322a11b-fdef-4afb-9aed-99ecb0ca7a0f",
+                  "quantity": 1,
+                  "additionalPrice": 500
+                }
+              ]
+            }
+          ],
+          "payments": [
+            {
+              "id": "12cebcce-71d3-47f6-bfe3-7e143da8282c",
+              "orderId": "f7384048-253b-4265-ae64-1fd77b59a0bb",
+              "method": "CASH_AT_COUNTER",
+              "status": "PENDING",
+              "amount": 7000,
+              "paidAt": null,
+              "createdAt": "2026-11-24T15:17:10.499897Z"
+            }
+          ]
+        }
+      ],
+      "deliveryCount": 1,
+      "deliveries": [
+        {
+          "id": "0d282102-68d6-4f0f-bb4a-b36808e8f459",
+          "orderId": "ef971b84-5014-4b18-85ee-96d044221514",
+          "status": "DELIVERED",
+          "orderStatus": "COMPLETED",
+          "driverUserId": "192a6d0a-dc36-4bf5-93ca-2cd21dda373e",
+          "totalAmount": 8100,
+          "assignedAt": "2026-11-24T15:17:40.579014Z",
+          "pickedUpAt": "2026-11-24T15:17:40.690837Z",
+          "deliveredAt": "2026-11-24T15:17:40.895159Z",
+          "updatedAt": "2026-11-24T15:17:40.882287Z"
+        }
+      ],
+      "cashbookEventCount": 1,
+      "cashbookEvents": [
+        {
+          "id": "987c4ef7-e7be-4189-91fa-7e354aa3a122",
+          "source": "SALE_RECEIPT",
+          "sourceId": "ef971b84-5014-4b18-85ee-96d044221514",
+          "signedAmount": "8100",
+          "recordedBy": "192a6d0a-dc36-4bf5-93ca-2cd21dda373e",
+          "occurredAt": "2026-11-24T15:17:40.895159Z"
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "restaurantId": "996ac889-8b9d-4910-93d4-8dbc10c8643a",
+      "currency": "THB",
+      "theme": {
+        "revision": 1,
+        "palette": {
+          "primaryColor": "#234D3C",
+          "secondaryColor": "#F4EEDD",
+          "backgroundColor": "#FFFFFF"
+        }
+      },
+      "products": [
+        {
+          "id": "67d6dc3a-4636-45aa-82fe-5ba6995439a5",
+          "price": 125,
+          "available": true,
+          "trackStock": true,
+          "stockQuantity": 18,
+          "variants": [
+            {
+              "id": "947997a5-9194-4595-a65f-1a4d06889362",
+              "price": 150,
+              "available": true
+            }
+          ]
+        }
+      ],
+      "orderCount": 2,
+      "orders": [
+        {
+          "id": "b914a935-5126-454f-9788-a851ca0aa8aa",
+          "orderType": "DINE_IN",
+          "orderChannel": "TABLE_QR",
+          "status": "PENDING",
+          "subtotal": 160,
+          "deliveryFee": 0,
+          "totalAmount": 160,
+          "createdAt": "2026-11-24T15:17:14.519264Z",
+          "availableActions": [
+            "ACCEPT",
+            "CANCEL"
+          ],
+          "items": [
+            {
+              "id": "a592bb7b-9cb5-4c14-ba46-3e3444859f3f",
+              "productId": "67d6dc3a-4636-45aa-82fe-5ba6995439a5",
+              "variantId": "947997a5-9194-4595-a65f-1a4d06889362",
+              "quantity": 1,
+              "unitPrice": 150,
+              "subtotal": 160,
+              "modifiers": [
+                {
+                  "id": "6ddeb8c3-54bc-4b8d-8221-9d91e6da085d",
+                  "modifierOptionId": "3affff71-5480-431c-8ede-6bae546228f6",
+                  "quantity": 1,
+                  "additionalPrice": 10
+                }
+              ]
+            }
+          ],
+          "payments": [
+            {
+              "id": "46d17b96-dd4e-4242-bdc9-54b238438a84",
+              "orderId": "b914a935-5126-454f-9788-a851ca0aa8aa",
+              "method": "CASH_AT_COUNTER",
+              "status": "PENDING",
+              "amount": 160,
+              "paidAt": null,
+              "createdAt": "2026-11-24T15:17:14.561302Z"
+            }
+          ]
+        },
+        {
+          "id": "4551f5e2-b0d3-4c8f-8bde-9f7ce5c14cf5",
+          "orderType": "TAKEAWAY",
+          "orderChannel": "COMMON_QR",
+          "status": "PENDING",
+          "subtotal": 160,
+          "deliveryFee": 0,
+          "totalAmount": 160,
+          "createdAt": "2026-11-24T15:17:12.854131Z",
+          "availableActions": [
+            "ACCEPT",
+            "CANCEL"
+          ],
+          "items": [
+            {
+              "id": "343f9854-9b3d-4ab3-b74b-1e078a1e255d",
+              "productId": "67d6dc3a-4636-45aa-82fe-5ba6995439a5",
+              "variantId": "947997a5-9194-4595-a65f-1a4d06889362",
+              "quantity": 1,
+              "unitPrice": 150,
+              "subtotal": 160,
+              "modifiers": [
+                {
+                  "id": "fcbd09c0-28de-4794-bb63-e9ddda85b61c",
+                  "modifierOptionId": "3affff71-5480-431c-8ede-6bae546228f6",
+                  "quantity": 1,
+                  "additionalPrice": 10
+                }
+              ]
+            }
+          ],
+          "payments": [
+            {
+              "id": "ec9fb158-8cdb-4471-b990-3f90ef3fb44e",
+              "orderId": "4551f5e2-b0d3-4c8f-8bde-9f7ce5c14cf5",
+              "method": "CASH_AT_COUNTER",
+              "status": "PENDING",
+              "amount": 160,
+              "paidAt": null,
+              "createdAt": "2026-11-24T15:17:12.891668Z"
+            }
+          ]
+        }
+      ],
+      "deliveryCount": 0,
+      "deliveries": [],
+      "cashbookEventCount": 0,
+      "cashbookEvents": []
+    }
+  ],
+  "actorIds": {
+    "ownerA": "fb857aa1-aaa6-4ac7-af08-b1ec550d4966",
+    "ownerB": "66d944bd-580f-4668-9729-173309d8b43a",
+    "manager": "2aabc84b-c438-4778-92a7-8d4095b013c1",
+    "staff": "9044e356-c444-4758-93a2-746d33d30d79",
+    "driver": "192a6d0a-dc36-4bf5-93ca-2cd21dda373e",
+    "customer": "99a3f488-c022-41dd-ba84-63827b859915",
+    "otherCustomer": "4908d7e5-0a13-45cb-bb0d-93c513d7befa"
+  },
+  "addressCounts": {
+    "customer": 1,
+    "otherCustomer": 0
+  },
+  "cashbookDateRange": {
+    "from": "2026-11-24",
+    "to": "2026-11-27"
+  }
+}

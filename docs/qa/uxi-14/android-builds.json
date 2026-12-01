@@ -1,0 +1,352 @@
+{
+  "milestone": "UXI-14",
+  "entries": [
+    {
+      "tenant": "A",
+      "appKind": "operations",
+      "status": "BLOCKED",
+      "step": "ISOLATED_PREBUILD",
+      "code": 1,
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7zXSzi",
+      "boundary": "Active native projects preserved; inspect ignored prebuild.log. No APK or installed acceptance."
+    },
+    {
+      "tenant": "A",
+      "appKind": "operations",
+      "status": "PASS",
+      "step": "ISOLATED_PREBUILD",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB",
+      "appDirectory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB\\apps\\operations-mobile",
+      "release": {
+        "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+        "restaurantSlug": "uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f",
+        "fixture": true,
+        "appKind": "operations",
+        "environment": "development",
+        "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+        "displayName": "Local A operations (development)",
+        "versionName": "0.1.0",
+        "versionCode": 1,
+        "scheme": "rp-uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f-operations-development",
+        "appLinks": [],
+        "apiBaseUrl": "http://127.0.0.1:8080",
+        "guestBaseUrl": "http://uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f.localhost:3000",
+        "easProjectId": null,
+        "sourceRevision": null,
+        "fingerprint": "sha256:1dd65e61658413e9e6fa3f36f82e7f59cc8ae86a90f184ad241297ec30fa4035",
+        "artifactType": "apk"
+      },
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "installedAcceptance": "NOT RUN",
+      "metroRequired": true,
+      "builds": [
+        {
+          "status": "PASS",
+          "step": "VERIFIED_DEBUG_APK",
+          "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB\\apps\\operations-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+          "sha256": "9736d23438d0cb76faaf0056f51dd82dfbcbc90d5a21689a6506328e7057f1bb",
+          "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+          "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+          "installedAcceptance": "NOT RUN",
+          "metroRequired": true,
+          "architectures": [
+            "arm64-v8a"
+          ]
+        }
+      ]
+    },
+    {
+      "tenant": "A",
+      "appKind": "customer",
+      "status": "PASS",
+      "step": "ISOLATED_PREBUILD",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd",
+      "appDirectory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\apps\\customer-mobile",
+      "release": {
+        "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+        "restaurantSlug": "uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f",
+        "fixture": true,
+        "appKind": "customer",
+        "environment": "development",
+        "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+        "displayName": "Local A customer (development)",
+        "versionName": "0.1.0",
+        "versionCode": 1,
+        "scheme": "rp-uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f-customer-development",
+        "appLinks": [],
+        "apiBaseUrl": "http://127.0.0.1:8080",
+        "guestBaseUrl": "http://uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f.localhost:3000",
+        "easProjectId": null,
+        "sourceRevision": null,
+        "fingerprint": "sha256:2dba80377d9fff1ecb3213be8c16023645554e1908026ed28258aebf568ca36f",
+        "artifactType": "apk"
+      },
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "installedAcceptance": "NOT RUN",
+      "metroRequired": true,
+      "builds": [
+        {
+          "status": "PASS",
+          "step": "VERIFIED_DEBUG_APK",
+          "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\apps\\customer-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+          "sha256": "5e8f3230c634b82c0ff403d9ad23974b675860d0c87b594bb7607cfcdfe156bc",
+          "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+          "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+          "installedAcceptance": "NOT RUN",
+          "metroRequired": true,
+          "architectures": [
+            "arm64-v8a"
+          ],
+          "resumed": false,
+          "log": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\build.log"
+        }
+      ]
+    },
+    {
+      "tenant": "B",
+      "appKind": "customer",
+      "status": "PASS",
+      "step": "ISOLATED_PREBUILD",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-vIeJNF",
+      "appDirectory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-vIeJNF\\apps\\customer-mobile",
+      "release": {
+        "restaurantId": "996ac889-8b9d-4910-93d4-8dbc10c8643a",
+        "restaurantSlug": "uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f",
+        "fixture": true,
+        "appKind": "customer",
+        "environment": "development",
+        "applicationId": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.customer.dev",
+        "displayName": "Local B customer (development)",
+        "versionName": "0.1.0",
+        "versionCode": 1,
+        "scheme": "rp-uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f-customer-development",
+        "appLinks": [],
+        "apiBaseUrl": "http://127.0.0.1:8080",
+        "guestBaseUrl": "http://uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f.localhost:3000",
+        "easProjectId": null,
+        "sourceRevision": null,
+        "fingerprint": "sha256:b1346b23ecdbee65eef15e4b6bf48aa7e5bc26e8008f44af3d8df5d99f413f7d",
+        "artifactType": "apk"
+      },
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "installedAcceptance": "NOT RUN",
+      "metroRequired": true,
+      "builds": [
+        {
+          "status": "PASS",
+          "step": "VERIFIED_DEBUG_APK",
+          "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-vIeJNF\\apps\\customer-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+          "sha256": "aca6dd9b2880b32047bb2751f3338c726b21f976ba96754e6f6e77dd1c8e12d7",
+          "applicationId": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.customer.dev",
+          "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+          "installedAcceptance": "NOT RUN",
+          "metroRequired": true,
+          "architectures": [
+            "arm64-v8a"
+          ],
+          "resumed": false,
+          "log": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-vIeJNF\\build.log"
+        }
+      ]
+    },
+    {
+      "tenant": "A",
+      "appKind": "operations",
+      "status": "BLOCKED",
+      "step": "ISOLATED_PREBUILD",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-5zeKkI",
+      "code": "TIMEOUT",
+      "reason": "Retained30minute SDK58 Windows Android package-refactor glob stall; bounded90second diagnostic reproduced it. Resolved by narrow local-prebuild glob normalization."
+    },
+    {
+      "tenant": "B",
+      "appKind": "operations",
+      "status": "PASS",
+      "step": "ISOLATED_PREBUILD",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7hmfPc",
+      "appDirectory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7hmfPc\\apps\\operations-mobile",
+      "release": {
+        "restaurantId": "996ac889-8b9d-4910-93d4-8dbc10c8643a",
+        "restaurantSlug": "uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f",
+        "fixture": true,
+        "appKind": "operations",
+        "environment": "development",
+        "applicationId": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.operations.dev",
+        "displayName": "Local B operations (development)",
+        "versionName": "0.1.0",
+        "versionCode": 1,
+        "scheme": "rp-uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f-operations-development",
+        "appLinks": [],
+        "apiBaseUrl": "http://127.0.0.1:8080",
+        "guestBaseUrl": "http://uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f.localhost:3000",
+        "easProjectId": null,
+        "sourceRevision": null,
+        "fingerprint": "sha256:89abd29e968a30d4c90b11d42b2a57e2d2bc228860ecb8877b82851875270c56",
+        "artifactType": "apk"
+      },
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "installedAcceptance": "NOT RUN",
+      "metroRequired": true,
+      "builds": [
+        {
+          "status": "PASS",
+          "step": "VERIFIED_DEBUG_APK",
+          "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7hmfPc\\apps\\operations-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+          "sha256": "a6c174fef23fafd7fa839c851d2ca2041493413cdc6af1eccbb547f35cb7f1c8",
+          "applicationId": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.operations.dev",
+          "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+          "installedAcceptance": "NOT RUN",
+          "metroRequired": true,
+          "architectures": [
+            "arm64-v8a"
+          ],
+          "resumed": false,
+          "log": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7hmfPc\\build.log"
+        }
+      ]
+    }
+  ],
+  "binding": {
+    "status": "PASS",
+    "acceptanceClass": "local-native-build-binding",
+    "filename": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\native-registry-a39bea48215d7ad1.json",
+    "sha256": "a39bea48215d7ad1e7f4b434852633e3d0a32e6d114f693c637b21fe71aa2bb7",
+    "tenants": [
+      {
+        "fixtureSlug": "restaurant-a",
+        "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+        "slug": "uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f",
+        "name": "UXI-13B Restaurant A",
+        "palette": {
+          "primaryColor": "#A51D22",
+          "secondaryColor": "#F4EEDD",
+          "backgroundColor": "#FFFFFF"
+        },
+        "applicationIds": {
+          "operations": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+          "customer": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev"
+        }
+      },
+      {
+        "fixtureSlug": "restaurant-b",
+        "restaurantId": "996ac889-8b9d-4910-93d4-8dbc10c8643a",
+        "slug": "uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f",
+        "name": "UXI-13B Restaurant B",
+        "palette": {
+          "primaryColor": "#234D3C",
+          "secondaryColor": "#F4EEDD",
+          "backgroundColor": "#FFFFFF"
+        },
+        "applicationIds": {
+          "operations": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.operations.dev",
+          "customer": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.customer.dev"
+        }
+      }
+    ],
+    "boundary": "Live public Spring identities verified. New disposable debug packages; no existing fixture or real package rebound. Not installed acceptance."
+  },
+  "recordedAt": "2026-11-26T15:55:35.015Z",
+  "schemaVersion": 1,
+  "acceptanceClass": "LOCAL_ANDROID_DEBUG_BUILDS_ONLY",
+  "status": "PASS",
+  "summary": {
+    "verifiedDebugApks": 4,
+    "distinctTenants": 2,
+    "distinctApplications": 4,
+    "architectures": [
+      "arm64-v8a"
+    ],
+    "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+    "installedDeviceAcceptance": "SEPARATE EVIDENCE",
+    "notificationProviderAcceptance": "NOT ESTABLISHED",
+    "hostedProductionReadiness": "NOT ESTABLISHED"
+  },
+  "artifacts": [
+    {
+      "tenant": "A",
+      "appKind": "operations",
+      "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+      "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+      "fingerprint": "sha256:1dd65e61658413e9e6fa3f36f82e7f59cc8ae86a90f184ad241297ec30fa4035",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB",
+      "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB\\apps\\operations-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "9736d23438d0cb76faaf0056f51dd82dfbcbc90d5a21689a6506328e7057f1bb",
+      "bytes": 93992371,
+      "architectures": [
+        "arm64-v8a"
+      ],
+      "gradleDuration": "21m 22s",
+      "retainedArtifactVerifier": "PASS",
+      "currentFileIntegrity": "PASS",
+      "currentSourceBinding": "PASS",
+      "metroPort": 8081,
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "log": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB\\build.log"
+    },
+    {
+      "tenant": "A",
+      "appKind": "customer",
+      "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+      "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+      "fingerprint": "sha256:2dba80377d9fff1ecb3213be8c16023645554e1908026ed28258aebf568ca36f",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd",
+      "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\apps\\customer-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "5e8f3230c634b82c0ff403d9ad23974b675860d0c87b594bb7607cfcdfe156bc",
+      "bytes": 93598672,
+      "architectures": [
+        "arm64-v8a"
+      ],
+      "gradleDuration": "21m 18s",
+      "retainedArtifactVerifier": "PASS",
+      "currentFileIntegrity": "PASS",
+      "currentSourceBinding": "PASS",
+      "metroPort": 8082,
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "log": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\build.log"
+    },
+    {
+      "tenant": "B",
+      "appKind": "customer",
+      "restaurantId": "996ac889-8b9d-4910-93d4-8dbc10c8643a",
+      "applicationId": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.customer.dev",
+      "fingerprint": "sha256:b1346b23ecdbee65eef15e4b6bf48aa7e5bc26e8008f44af3d8df5d99f413f7d",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-vIeJNF",
+      "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-vIeJNF\\apps\\customer-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "aca6dd9b2880b32047bb2751f3338c726b21f976ba96754e6f6e77dd1c8e12d7",
+      "bytes": 93645900,
+      "architectures": [
+        "arm64-v8a"
+      ],
+      "gradleDuration": "17m 19s",
+      "retainedArtifactVerifier": "PASS",
+      "currentFileIntegrity": "PASS",
+      "currentSourceBinding": "PASS",
+      "metroPort": 8082,
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "log": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-vIeJNF\\build.log"
+    },
+    {
+      "tenant": "B",
+      "appKind": "operations",
+      "restaurantId": "996ac889-8b9d-4910-93d4-8dbc10c8643a",
+      "applicationId": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.operations.dev",
+      "fingerprint": "sha256:89abd29e968a30d4c90b11d42b2a57e2d2bc228860ecb8877b82851875270c56",
+      "directory": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7hmfPc",
+      "artifact": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7hmfPc\\apps\\operations-mobile\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "a6c174fef23fafd7fa839c851d2ca2041493413cdc6af1eccbb547f35cb7f1c8",
+      "bytes": 94043699,
+      "architectures": [
+        "arm64-v8a"
+      ],
+      "gradleDuration": "36m 28s",
+      "retainedArtifactVerifier": "PASS",
+      "currentFileIntegrity": "PASS",
+      "currentSourceBinding": "PASS",
+      "metroPort": 8081,
+      "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+      "log": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-7hmfPc\\build.log"
+    }
+  ],
+  "preservationEvidence": "docs/qa/uxi-14/android-source-preservation.json",
+  "boundary": "Existing full artifact-verifier receipts retained; current APK SHA-256 and source/tenant binding checked without rebuilding. Per-build NOT RUN installed flags are historical builder-only scope, not current UI results. Installed UI/Auth/business/provider acceptance is recorded separately."
+}

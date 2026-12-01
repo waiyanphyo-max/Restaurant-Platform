@@ -1,6 +1,6 @@
 # UXI-10 Operations navigation icons
 
-Read-only exports of the Restaurant Platform Figma file `WTKlnQ51UsYuRX2md60Fbn`, reviewed on 21 November 2026. Icons occupy 24 × 24 native slots; semantic tinting follows the active restaurant palette.
+Read-only exports of the Restaurant Platform Figma file `WTKlnQ51UsYuRX2md60Fbn`, reviewed on 21 November 2026. Icons occupy 24 × 24 native slots and preserve their original opaque PNG colors; selected tab backgrounds and labels follow the active restaurant palette.
 
 | Asset | Figma component | Source and callsite |
 | --- | --- | --- |

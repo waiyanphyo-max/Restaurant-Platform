@@ -211,7 +211,17 @@ final class PlatformBootstrapDatabaseChecks {
         try {
             var first = executor.submit(() -> raceAttempt(factory, restaurant, request, ready, start));
             var second = executor.submit(() -> raceAttempt(factory, restaurant, request, ready, start));
-            assertTrue(ready.await(10, TimeUnit.SECONDS)); start.countDown();
+            // Cold JPA repository/service construction happens inside each transaction before
+            // readiness. Allow bounded setup time on development machines; the race itself
+            // still starts together and retains its existing result and database lock limits.
+            if (!ready.await(60, TimeUnit.SECONDS)) {
+                // Surface a failed setup task rather than reporting its missing signal as timing.
+                if (first.isDone()) first.get();
+                if (second.isDone()) second.get();
+                fail("Both bootstrap transactions must reach the start barrier; remaining=" + ready.getCount()
+                        + ", firstDone=" + first.isDone() + ", secondDone=" + second.isDone());
+            }
+            start.countDown();
             UUID firstId = first.get(20, TimeUnit.SECONDS), secondId = second.get(20, TimeUnit.SECONDS);
             assertEquals(firstId, secondId, "Both responses reconcile the same committed domain UUID");
             assertEquals(1L, jdbc.queryForObject("SELECT count(*) FROM public.categories WHERE restaurant_id=?", Long.class, restaurant));
@@ -314,7 +324,7 @@ final class PlatformBootstrapDatabaseChecks {
                                     CountDownLatch ready, CountDownLatch start) {
         return transaction(factory, ADMIN, true, services -> {
             ready.countDown();
-            try { assertTrue(start.await(15, TimeUnit.SECONDS)); }
+            try { assertTrue(start.await(65, TimeUnit.SECONDS), "Bootstrap race start barrier was not released"); }
             catch (InterruptedException exception) { Thread.currentThread().interrupt(); throw new IllegalStateException(exception); }
             return services.bootstrap.execute(restaurant, request).resourceId();
         });

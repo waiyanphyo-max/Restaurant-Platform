@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "local-native-build-binding",
+  "filename": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\native-registry-a39bea48215d7ad1.json",
+  "sha256": "a39bea48215d7ad1e7f4b434852633e3d0a32e6d114f693c637b21fe71aa2bb7",
+  "tenants": [
+    {
+      "fixtureSlug": "restaurant-a",
+      "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+      "slug": "uxi13b-a-7f4c3893-4372-401c-92d8-23f3a234387f",
+      "name": "UXI-13B Restaurant A",
+      "palette": {
+        "primaryColor": "#A51D22",
+        "secondaryColor": "#F4EEDD",
+        "backgroundColor": "#FFFFFF"
+      },
+      "applicationIds": {
+        "operations": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+        "customer": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev"
+      }
+    },
+    {
+      "fixtureSlug": "restaurant-b",
+      "restaurantId": "996ac889-8b9d-4910-93d4-8dbc10c8643a",
+      "slug": "uxi13b-b-7f4c3893-4372-401c-92d8-23f3a234387f",
+      "name": "UXI-13B Restaurant B",
+      "palette": {
+        "primaryColor": "#234D3C",
+        "secondaryColor": "#F4EEDD",
+        "backgroundColor": "#FFFFFF"
+      },
+      "applicationIds": {
+        "operations": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.operations.dev",
+        "customer": "dev.restaurantplatform.local.t996ac8898b9d491093d48dbc10c8643a.customer.dev"
+      }
+    }
+  ],
+  "boundary": "Live public Spring identities verified. New disposable debug packages; no existing fixture or real package rebound. Not installed acceptance."
+}

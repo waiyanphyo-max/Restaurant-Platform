@@ -1,0 +1,20 @@
+{
+  "milestone": "UXI-14",
+  "status": "PASS",
+  "checkedAt": "2026-11-26T15:55:35.015Z",
+  "baseline": "docs/qa/uxi-14/baseline.json#/nativeFiles",
+  "filesChecked": 80,
+  "perApp": {
+    "operations": 40,
+    "customer": 40
+  },
+  "mismatches": [],
+  "scope": "Exact original active native configuration/source/resource/wrapper/provider/signing-input bytes from the baseline; generated build caches are outside this snapshot",
+  "workflowSourceHashesStillMatch": true,
+  "priorWorkflowTestsRetainedWithoutRerun": {
+    "command": "node --test scripts/local-android.test.cjs",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  }
+}

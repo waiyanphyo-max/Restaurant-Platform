@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Asia/Bangkok",
+  "branch": "uxi/13b-local-integration",
+  "head": "9d6627ea7b6193b1940c56e0d37ac19e5a1f7f26",
+  "scope": "UXI-14 working-tree regression verification; overlapping reruns are not added as distinct test coverage",
+  "backend": {
+    "command": "mvn --batch-mode --no-transfer-progress -f app/api/pom.xml clean verify",
+    "status": "PASS",
+    "exitCode": 0,
+    "completedAt": "2026-11-24T22:10:57+07:00",
+    "discovered": 662,
+    "executed": 606,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 56,
+    "skipBoundary": "Existing explicit opt-in local database descriptors; not counted as PASS",
+    "mandatoryPostgres17": {
+      "status": "PASS",
+      "tests": 23,
+      "executed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "serverVersion": "17.11",
+      "serverVersionNum": 170011,
+      "orderedExactSourceMigrations": 35,
+      "schemaValidated": true,
+      "legacyShoppingSeeded": true,
+      "restrictedPrincipal": "PASS",
+      "continuousSyntheticHttpJourney": "PASS"
+    },
+    "packagedJar": "app/api/target/restaurant-platform-persistence-0.0.1-SNAPSHOT.jar",
+    "acceptanceGuard": {
+      "command": "python -B scripts/verify-postgres-acceptance.py --maven-outcome success --commit 9d6627ea7b6193b1940c56e0d37ac19e5a1f7f26",
+      "status": "PASS",
+      "exitCode": 0,
+      "evidence": "regression-postgres17.json"
+    },
+    "guardUnitTests": { "status": "PASS", "tests": 20, "failures": 0, "skipped": 0 }
+  },
+  "backendAttempts": [
+    { "scope": "Initial sandbox Maven", "status": "BLOCKED", "reason": "Windows Mockito attach stalled; only identified task-owned processes interrupted before host-context retry" },
+    { "scope": "Initial complete host-context Maven", "status": "FAIL", "exitCode": 1, "discovered": 662, "executed": 606, "failures": 1, "errors": 0, "skipped": 56, "reason": "Bootstrap concurrency fixture readiness deadline before synchronized operation start", "guardEvidence": "regression-postgres17-initial.json" },
+    { "scope": "Unchanged focused mandatory reproduction", "status": "FAIL", "exitCode": 1, "tests": 1, "failures": 1, "errors": 0, "skipped": 0 },
+    { "scope": "Bounded setup focused rerun", "status": "PASS", "exitCode": 0, "tests": 1, "failures": 0, "errors": 0, "skipped": 0 },
+    { "scope": "Final complete verification with worker-failure propagation", "status": "PASS", "exitCode": 0, "discovered": 662, "executed": 606, "failures": 0, "errors": 0, "skipped": 56 }
+  ],
+  "harnessFix": {
+    "file": "app/api/src/test/java/com/restaurant/platform/integration/PlatformBootstrapDatabaseChecks.java",
+    "report": "regression-harness.md",
+    "businessLogicChanged": false,
+    "preStartTransactionSetupDeadlineSeconds": 60,
+    "workerStartDeadlineSeconds": 65,
+    "databaseLockDeadlineSecondsUnchanged": 8,
+    "operationResultDeadlineSecondsUnchanged": 20,
+    "concurrentTransactionBarrierPreserved": true,
+    "workerSetupExceptionsPropagated": true,
+    "exactUuidReceiptCountsAndRollbackAssertionsPreserved": true
+  },
+  "frontend": {
+    "normalVerifyFrontend": {
+      "command": "npm run verify:frontend",
+      "status": "FAIL",
+      "exitCode": 1,
+      "typecheck": "PASS",
+      "lint": "PASS",
+      "tests": "PASS",
+      "vitestTests": 2039,
+      "vitestFiles": 172,
+      "nodeTestsAtAggregateExecution": 96,
+      "adminBuild": "PASS",
+      "guestBuild": "PASS",
+      "operationsStarter": "FAIL",
+      "customerStarterWithinAggregate": "NOT RUN",
+      "failure": "Existing Operations starter Firebase client gate: expected project matches, matching Android clients 0"
+    },
+    "finalSourceChecks": {
+      "commands": ["npm run lint", "npm test"],
+      "hostContext": true,
+      "lint": { "status": "PASS", "exitCode": 0 },
+      "tests": { "status": "PASS", "exitCode": 0, "vitestTests": 2039, "vitestFiles": 172, "nodeTests": 107, "totalDistinctCases": 2146, "failures": 0, "skipped": 0 },
+      "vitestBreakdown": { "uiTokens": 12, "apiClient": 243, "admin": 220, "guest": 330, "operations": 702, "customer": 532 },
+      "nodeBreakdown": { "restaurantRegistry": 35, "operationsConfiguration": 6, "customerConfiguration": 8, "rootScripts": 58 },
+      "includes": ["Local HTTPS real OpenSSL certificate tests", "Debug-only trust boundaries", "Local native mapping guards", "Device/AVD readiness alternatives", "Safe native journey guards", "Existing tenant/payment/QR/idempotency/security regressions"],
+      "typecheckBoundary": "Earlier full aggregate typecheck PASS; no TypeScript source changed afterward",
+      "webBuildBoundary": "Earlier aggregate Admin/Guest builds PASS; not repeated during local server execution"
+    },
+    "standaloneNormalCustomerStarter": {
+      "command": "npm run build:starter -w @restaurant-platform/customer-mobile",
+      "status": "FAIL",
+      "exitCode": 1,
+      "applicationId": "dev.restaurantplatform.starter.customer.staging.dev",
+      "expectedFirebaseProjectMatches": true,
+      "matchingAndroidClients": 0,
+      "providerFilesOrPackageIdsChanged": false
+    },
+    "isolatedAndroidExports": { "status": "PASS", "builds": 4, "evidence": "regression-exports.json", "notifications": false, "dotenv": false, "evidenceClass": "Development JavaScript/Hermes export only; fixed offline A/B fixture UUIDs, no installed/provider/live-server acceptance" }
+  },
+  "figma": { "status": "PASS", "evidenceClass": "Current read-only design references", "screens": 22, "requiredNodes": 14, "inventory": "figma-current.json", "review": "figma-review.md", "installedComparison": "NOT RUN by this verification subtask", "rawFoodAssetExtraction": false, "figmaMutations": false },
+  "limits": [
+    "Backend Testcontainers uses its existing disposable synthetic database and ephemeral signing authority; real local Supabase Auth bridge is separate root-runner evidence",
+    "Component/unit tests and JavaScript exports do not establish installed Android behavior, native provider acceptance, accessibility or measured device performance",
+    "Normal Firebase verification remains FAIL until approved matching Android clients are supplied",
+    "No hosted/provider settings, cloud build, release signing, real order/payment, deployment or Git mutation was performed"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-24",
+  "timezone": "Asia/Bangkok",
+  "evidenceClass": "Android JavaScript export only",
+  "normalProviderVerificationUnchanged": true,
+  "results": [
+    {
+      "tenant": "restaurant-a",
+      "kind": "operations",
+      "environment": "development",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-24T15:03:58.202Z",
+      "completedAt": "2026-11-24T15:06:10.159Z",
+      "dotenv": false,
+      "notifications": false,
+      "installedAndroidAcceptance": false,
+      "fixtureRestaurantId": "00000000-0000-4000-8000-000000000101",
+      "command": "node expo/bin/cli export --platform android --max-workers 2 --output-dir target/uxi14-mobile/restaurant-a-operations",
+      "modules": 1739,
+      "bundles": [
+        {
+          "path": "target/uxi14-mobile/restaurant-a-operations/_expo/static/js/android/index-0db5102939f33f15e1e83fd306a174b7.hbc",
+          "bytes": 4980199,
+          "sha256": "3d50fa660f5df5a709ac5f34570c13ab0060b87be57dac2369e33b3fc7b09a86"
+        }
+      ],
+      "failure": null
+    },
+    {
+      "tenant": "restaurant-a",
+      "kind": "customer",
+      "environment": "development",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-24T15:06:10.166Z",
+      "completedAt": "2026-11-24T15:07:53.535Z",
+      "dotenv": false,
+      "notifications": false,
+      "installedAndroidAcceptance": false,
+      "fixtureRestaurantId": "00000000-0000-4000-8000-000000000101",
+      "command": "node expo/bin/cli export --platform android --max-workers 2 --output-dir target/uxi14-mobile/restaurant-a-customer",
+      "modules": 1394,
+      "bundles": [
+        {
+          "path": "target/uxi14-mobile/restaurant-a-customer/_expo/static/js/android/index-825c0aedc694eb1eec117a6573cd6dd1.hbc",
+          "bytes": 3861520,
+          "sha256": "868b58811644f3b52789c22d4abf41d273b4adb072c218ba7b57a88768f50796"
+        }
+      ],
+      "failure": null
+    },
+    {
+      "tenant": "restaurant-b",
+      "kind": "operations",
+      "environment": "development",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-24T15:07:53.542Z",
+      "completedAt": "2026-11-24T15:08:42.920Z",
+      "dotenv": false,
+      "notifications": false,
+      "installedAndroidAcceptance": false,
+      "fixtureRestaurantId": "00000000-0000-4000-8000-000000000102",
+      "command": "node expo/bin/cli export --platform android --max-workers 2 --output-dir target/uxi14-mobile/restaurant-b-operations",
+      "modules": 1739,
+      "bundles": [
+        {
+          "path": "target/uxi14-mobile/restaurant-b-operations/_expo/static/js/android/index-0db5102939f33f15e1e83fd306a174b7.hbc",
+          "bytes": 4980199,
+          "sha256": "37d8f99f955d42500fd68688c199d1af2e0cb030c8c26e7ab00ccd3780f6d475"
+        }
+      ],
+      "failure": null
+    },
+    {
+      "tenant": "restaurant-b",
+      "kind": "customer",
+      "environment": "development",
+      "status": "PASS",
+      "exitCode": 0,
+      "startedAt": "2026-11-24T15:08:42.925Z",
+      "completedAt": "2026-11-24T15:09:17.846Z",
+      "dotenv": false,
+      "notifications": false,
+      "installedAndroidAcceptance": false,
+      "fixtureRestaurantId": "00000000-0000-4000-8000-000000000102",
+      "command": "node expo/bin/cli export --platform android --max-workers 2 --output-dir target/uxi14-mobile/restaurant-b-customer",
+      "modules": 1394,
+      "bundles": [
+        {
+          "path": "target/uxi14-mobile/restaurant-b-customer/_expo/static/js/android/index-825c0aedc694eb1eec117a6573cd6dd1.hbc",
+          "bytes": 3861520,
+          "sha256": "9f4da55e739c1f3b7eac3629bf30a90ef068e089d77ccc2ec34cd45ac3e8061b"
+        }
+      ],
+      "failure": null
+    }
+  ]
+}

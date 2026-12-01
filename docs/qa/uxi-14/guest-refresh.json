@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "REAL_GUEST_HTTP_AFTER_OWNER_API_EDIT",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "currentProductPresent": true,
+  "currentThemePresent": true,
+  "currentVariantPricePresent": true,
+  "installedAndroid": "NOT RUN",
+  "boundary": "Actual Guest HTML reload reflects same tenant Owner price/theme update; no browser control or installed-device inference"
+}

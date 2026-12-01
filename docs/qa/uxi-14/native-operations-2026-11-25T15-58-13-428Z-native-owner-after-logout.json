@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "installed-android-observation-capture",
+  "completedAt": "2026-11-25T15:58:13.495Z",
+  "appKind": "operations",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "apiBaseUrl": "http://127.0.0.1:8080",
+  "fingerprint": "sha256:1dd65e61658413e9e6fa3f36f82e7f59cc8ae86a90f184ad241297ec30fa4035",
+  "installedArtifactSha256": "9736d23438d0cb76faaf0056f51dd82dfbcbc90d5a21689a6506328e7057f1bb",
+  "deviceReference": "399a50f11970",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "label": "native-owner-after-logout",
+  "artifacts": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB\\smoke\\2026-11-25T15-58-13-428Z-native-owner-after-logout",
+  "visibleLabels": [
+    "Tools",
+    "UXI-13B Restaurant A",
+    "Sign in to your restaurant workspace.",
+    "UXI-13B Restaurant A logo",
+    "Team sign in",
+    "Use the account invited to this restaurant.",
+    "Email",
+    "Password",
+    "Sign in"
+  ],
+  "memorySummary": [
+    "TOTAL   387888   325680    42676       85   533332   227348   203991    18817",
+    "TOTAL PSS:   387888            TOTAL RSS:   533332       TOTAL SWAP PSS:       85"
+  ],
+  "boundary": "Exact installed APK/debug identity and foreground UI captured. Business/Auth/accessibility/performance acceptance requires explicit observed assertions; no push acceptance."
+}

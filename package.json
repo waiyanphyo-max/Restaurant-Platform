@@ -26,6 +26,8 @@
     "local:test": "node scripts/local-stack.cjs up --once",
     "local:stop": "node scripts/local-stack.cjs stop",
     "local:android:preflight": "node scripts/android-readiness.cjs",
+    "local:android": "node scripts/local-android.cjs",
+    "local:auth:https": "node scripts/local-auth-https.cjs",
     "dev:admin": "npm run dev -w @restaurant-platform/admin-web",
     "dev:guest": "npm run dev -w @restaurant-platform/guest-web",
     "start:operations": "npm run start -w @restaurant-platform/operations-mobile",

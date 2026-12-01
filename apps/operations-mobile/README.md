@@ -46,6 +46,13 @@ npm run start:operations
 
 `android` requires a local JDK/Android SDK and generates the native project using Expo prebuild. `start:operations` starts Metro for a development client. `build:starter` exports Android JavaScript with the fixture; it does **not** build an APK or exercise a live sign-in. Do not release its output.
 
+For UXI-14 local acceptance, use the [isolated Android workflow](../../docs/uxi-14-android-development.md)
+instead of generating over this existing native tree. It binds actual disposable
+server UUIDs to separate debug package identities and supports an authorized USB
+device through ADB reverse while Spring stays on loopback. Auth uses the separate
+validated local HTTPS endpoint. Notification-disabled fixture results establish
+no Firebase acceptance.
+
 ## Branded builds and environments
 
 Select a reviewed schema v2 restaurant with `RESTAURANT_SLUG` and `MOBILE_ENV`. The registry owns the API and guest origins, package IDs, names, icons, and splash images. Use the [M13 Android build runbook](../../docs/m13-android-branding.md) for release profiles, Android App Links, and artifact verification. Rebuild an older development client before using the M13 Metro bundle so the app can verify the installed package ID.

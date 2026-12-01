@@ -1,0 +1,93 @@
+{
+  "resumedLocalDate": "2026-11-25",
+  "branch": "uxi/13b-local-integration",
+  "head": "9d6627ea7b6193b1940c56e0d37ac19e5a1f7f26",
+  "indexEmpty": true,
+  "existingChangedFiles": [
+    {
+      "path": "README.md",
+      "sha256": "f63e3de72056738bdf0d541a3d91bf451a30d0cb8488fe6c047214c8f20e0b0e"
+    },
+    {
+      "path": "app/api/src/test/java/com/restaurant/platform/integration/PlatformBootstrapDatabaseChecks.java",
+      "sha256": "0b295a1f42286727cec5dd1a23dc3f7eff49aaa4b6ad972af819159ff41dab84"
+    },
+    {
+      "path": "apps/customer-mobile/README.md",
+      "sha256": "6223c255538f2d2f687194294783f82b60a2fbf97b5b99bc8de768f4fc2e0aec"
+    },
+    {
+      "path": "apps/operations-mobile/README.md",
+      "sha256": "f7b8b6c657d4baf21454f5c844893c59a6399cea317ef32742cec3236e846f39"
+    },
+    {
+      "path": "configs/restaurants/README.md",
+      "sha256": "87685f790bcf06a658e20be695d7f83afb82ef8d79de69471ea5a028ea624344"
+    },
+    {
+      "path": "configs/restaurants/expo.cjs",
+      "sha256": "172f070361f23f92fb0ff204ff1d92f9a61437a83efe340ab3348218593a96a4"
+    },
+    {
+      "path": "configs/restaurants/index.cjs",
+      "sha256": "a38c16a499a21acf29e8788b61c8307efbc454f9e60e20f2cce70dc343594b54"
+    },
+    {
+      "path": "configs/restaurants/with-network-security.cjs",
+      "sha256": "d037b685538bb4c6e3ba83833d3df6698537c7e9c83ea3654e648ad8beb89505"
+    },
+    {
+      "path": "package.json",
+      "sha256": "807389fbe66fec0bc06cc66527b40bdf09887a2886699e6d7981ea2f26ab95fb"
+    },
+    {
+      "path": "scripts/android-readiness.cjs",
+      "sha256": "ed47dcd461246e42576521de8ffa0467f3670dfab23d6339c9911a3c74d7efa0"
+    },
+    {
+      "path": "scripts/android-readiness.test.cjs",
+      "sha256": "c5bc522d45f25f85664d173e2dacfcb373c41f845acbba78f5fdb9939f3a0f85"
+    },
+    {
+      "path": "scripts/local-stack.cjs",
+      "sha256": "689e1078f27b8808ee7351f2466a16675b9a6aa1d476d59e37e5cb584743d58f"
+    }
+  ],
+  "existingStatus": [
+    "M README.md",
+    " M app/api/src/test/java/com/restaurant/platform/integration/PlatformBootstrapDatabaseChecks.java",
+    " M apps/customer-mobile/README.md",
+    " M apps/operations-mobile/README.md",
+    " M configs/restaurants/README.md",
+    " M configs/restaurants/expo.cjs",
+    " M configs/restaurants/index.cjs",
+    " M configs/restaurants/with-network-security.cjs",
+    " M package.json",
+    " M scripts/android-readiness.cjs",
+    " M scripts/android-readiness.test.cjs",
+    " M scripts/local-stack.cjs",
+    "?? .postman/",
+    "?? .tmp/",
+    "?? configs/restaurants/local-auth-https.cjs",
+    "?? configs/restaurants/local-native-registry.cjs",
+    "?? configs/restaurants/tests/local-native-registry.test.cjs",
+    "?? docs/qa/uxi-14/",
+    "?? docs/uxi-14-android-development.md",
+    "?? docs/uxi-14-local-https-auth.md",
+    "?? docs/uxi-14-local-release-candidate.md",
+    "?? postman/",
+    "?? scripts/local-android-glob.cjs",
+    "?? scripts/local-android-smoke.cjs",
+    "?? scripts/local-android-smoke.test.cjs",
+    "?? scripts/local-android.cjs",
+    "?? scripts/local-android.test.cjs",
+    "?? scripts/local-auth-https.cjs",
+    "?? scripts/local-auth-https.test.cjs",
+    "?? scripts/local-native-journey.cjs",
+    "?? scripts/local-native-journey.test.cjs"
+  ],
+  "originalPostmanPreserved": true,
+  "originalNativeSourcePreserved": true,
+  "sourceMigrationsPreserved": true,
+  "branchStrategy": "Retain current branch and uncommitted milestone changes. No branch operation needed; seek explicit approval before any later operation affecting the working tree."
+}

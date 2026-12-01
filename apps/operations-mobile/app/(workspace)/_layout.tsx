@@ -81,8 +81,8 @@ function WorkspaceContent() {
         return <Pressable key={destination} accessibilityRole="tab" accessibilityLabel={labels[destination]}
           accessibilityState={{ selected }} onPress={() => destination === "more" ? setMoreOpen(true) : navigate(`/${destination}`)}
           style={[styles.tab, { minWidth: 64 * Math.max(1, fontScale), backgroundColor: selected ? color.secondary : color.surface }]}>
-          <Image source={icons[destination as keyof typeof icons]} accessible={false} resizeMode="contain"
-            style={[styles.icon, { tintColor: selected ? color.onSecondary : color.foregroundMuted }]} />
+          {/* These approved PNGs include an opaque background; tinting hides their pictograms. */}
+          <Image source={icons[destination as keyof typeof icons]} accessible={false} resizeMode="contain" style={styles.icon} />
           <Text allowFontScaling style={[styles.caption, styles.tabLabel, { color: selected ? color.onSecondary : color.foregroundMuted }]}>{labels[destination]}</Text>
         </Pressable>;
       })}

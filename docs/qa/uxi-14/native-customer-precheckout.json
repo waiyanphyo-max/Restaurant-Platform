@@ -1,0 +1,144 @@
+{
+  "recordedAt": "2026-11-28T14:11:53.507Z",
+  "status": "BLOCKED",
+  "acceptanceClass": "installed-customer-precheckout-bounded",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "expectedSyntheticUserId": "99a3f488-c022-41dd-ba84-63827b859915",
+  "userIdentityBoundary": "Credential entry used the private customer fixture. Actual authenticated profile name and private canonical address observed. Native user UUID is not exposed by this UI and no token/SecureStore contents were inspected.",
+  "installedArtifactSha256": "5e8f3230c634b82c0ff403d9ad23974b675860d0c87b594bb7607cfcdfe156bc",
+  "nativeAuthOrigin": "https://127.0.0.1:54431",
+  "apiOrigin": "http://127.0.0.1:8080",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "checks": [
+    {
+      "name": "real-synthetic-native-sign-in-and-authenticated-account-home",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-25T16-12-33-700Z-customer-auth-state-review.json"
+    },
+    {
+      "name": "authenticated-session-restored-across-runtime-and-day-interruption",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T15-47-42-621Z-customer-resume-home-session.json"
+    },
+    {
+      "name": "current-tenant-runtime-branding-and-owner-featured-menu",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T15-51-49-316Z-customer-c01-menu.json"
+    },
+    {
+      "name": "Burmese-and-English-actual-rendering",
+      "status": "PASS",
+      "evidence": [
+        "native-customer-2026-11-25T16-12-33-700Z-customer-auth-state-review.json",
+        "native-customer-2026-11-26T15-51-21-317Z-customer-c01-home-english.json"
+      ]
+    },
+    {
+      "name": "required-variant-and-modifier-cart-safeguard",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T15-52-53-552Z-customer-required-modifier-safeguard.json",
+      "assertion": "Add to cart XML enabled=false until Large variant and required Mild option selected"
+    },
+    {
+      "name": "cart-add-and-estimated-price",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T15-54-24-553Z-customer-c03-cart-added.json",
+      "observed": "Large6600 + Mild500 =7100 MMK, quantity1"
+    },
+    {
+      "name": "cart-edit-product-quantity",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T15-57-31-930Z-customer-c03-cart-quantity-two.json",
+      "observed": "quantity2 and14200 MMK; modifierquantityunchanged1"
+    },
+    {
+      "name": "cart-remove-to-empty",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T15-58-11-321Z-customer-cart-empty-after-removal.json"
+    },
+    {
+      "name": "existing-canonical-address-readonly-review",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T15-59-36-981Z-customer-c07-existing-address.json",
+      "observed": "Yangon Region/East Yangon/Tamwe, existing task label, recipient/street/building"
+    },
+    {
+      "name": "optional-Maps-unavailable-manual-address-UI",
+      "status": "PASS",
+      "evidence": "native-customer-2026-11-26T16-01-33-763Z-customer-c07-manual-map-fallback.json",
+      "assertion": "Manual fallback message displayed; Choose Location on Map XML enabled=false; no GPS/provider permission requested"
+    },
+    {
+      "name": "native-orders-history-navigation",
+      "status": "BLOCKED",
+      "reason": "One guarded Orders action timed out after HMR. Subsequent read-only ADB power/window-policy diagnostics timed out too; no application/Auth failure inferred."
+    },
+    {
+      "name": "explicit-customer-force-stop-restoration",
+      "status": "NOT RUN",
+      "reason": "Deferred by root to later durable-checkout recovery, after persisted-session observation above."
+    },
+    {
+      "name": "native-customer-logout-cleanup",
+      "status": "NOT RUN"
+    },
+    {
+      "name": "optional-modifier-variant-unavailability-stock-exhaustion",
+      "status": "NOT RUN",
+      "reason": "Current synthetic product has one available Large variant and one required Spice/Mild option."
+    },
+    {
+      "name": "native-manual-address-save",
+      "status": "NOT RUN",
+      "reason": "Existing address inspected without saving changes."
+    },
+    {
+      "name": "native-checkout-order-submission",
+      "status": "NOT RUN",
+      "reason": "Explicitly withheld until root Owner price/theme update and response-loss probe authorization."
+    }
+  ],
+  "syntheticProfileMutation": {
+    "preferredLanguage": "en",
+    "contactOnlyInput": "09900000001",
+    "fullNamePreserved": true,
+    "verifiedSignInPhoneClaim": false,
+    "otpOrSmsRequested": false,
+    "addressSavedOrDeleted": false
+  },
+  "cartAtHandoff": "Last verified empty after removal; no reorder or checkout submitted",
+  "evidence": {
+    "initial": "native-customer-2026-11-25T16-10-04-428Z-customer-a-initial.json",
+    "homeBurmese": "native-customer-2026-11-25T16-12-33-700Z-customer-auth-state-review.json",
+    "accountBurmese": "native-customer-2026-11-25T16-13-32-699Z-customer-c14-account-burmese.json",
+    "resumedSession": "native-customer-2026-11-26T15-47-42-621Z-customer-resume-home-session.json",
+    "homeEnglish": "native-customer-2026-11-26T15-51-21-317Z-customer-c01-home-english.json",
+    "menu": "native-customer-2026-11-26T15-51-49-316Z-customer-c01-menu.json",
+    "product": "native-customer-2026-11-26T15-52-12-294Z-customer-c02-product-required.json",
+    "requiredGuard": "native-customer-2026-11-26T15-52-53-552Z-customer-required-modifier-safeguard.json",
+    "completeSelection": "native-customer-2026-11-26T15-53-17-400Z-customer-product-complete-selection.json",
+    "cartOne": "native-customer-2026-11-26T15-54-24-553Z-customer-c03-cart-added.json",
+    "cartTwo": "native-customer-2026-11-26T15-57-31-930Z-customer-c03-cart-quantity-two.json",
+    "emptyCart": "native-customer-2026-11-26T15-58-11-321Z-customer-cart-empty-after-removal.json",
+    "address": "native-customer-2026-11-26T15-59-36-981Z-customer-c07-existing-address.json",
+    "manualFallback": "native-customer-2026-11-26T16-01-33-763Z-customer-c07-manual-map-fallback.json"
+  },
+  "screenReferences": {
+    "C01": [
+      "native-customer-2026-11-26T15-51-21-317Z-customer-c01-home-english.json",
+      "native-customer-2026-11-26T15-51-49-316Z-customer-c01-menu.json"
+    ],
+    "C02": "native-customer-2026-11-26T15-52-12-294Z-customer-c02-product-required.json",
+    "C03": [
+      "native-customer-2026-11-26T15-54-24-553Z-customer-c03-cart-added.json",
+      "native-customer-2026-11-26T15-57-31-930Z-customer-c03-cart-quantity-two.json"
+    ],
+    "C07": [
+      "native-customer-2026-11-26T15-59-36-981Z-customer-c07-existing-address.json",
+      "native-customer-2026-11-26T16-01-33-763Z-customer-c07-manual-map-fallback.json"
+    ],
+    "C14": "native-customer-2026-11-25T16-13-32-699Z-customer-c14-account-burmese.json"
+  },
+  "limits": "Bounded native precheckout observations only. No new delivery/payment/cash event, provider acceptance, complete journey, history/reorder pass or post-HMR food fallback visual pass inferred."
+}

@@ -1,0 +1,15 @@
+{
+  "resumedLocalDate": "2026-11-25",
+  "status": "PASS",
+  "authorizedDevices": 1,
+  "androidRelease": "16",
+  "sdk": 36,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "fontScale": "1.0",
+  "density": "Physical density: 450",
+  "dimensions": "Physical size: 1080x2396",
+  "serialOmitted": true,
+  "settingsChanged": false
+}

@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "installed-android-observation-capture",
+  "completedAt": "2026-11-25T16:13:32.753Z",
+  "appKind": "customer",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "apiBaseUrl": "http://127.0.0.1:8080",
+  "fingerprint": "sha256:2dba80377d9fff1ecb3213be8c16023645554e1908026ed28258aebf568ca36f",
+  "installedArtifactSha256": "5e8f3230c634b82c0ff403d9ad23974b675860d0c87b594bb7607cfcdfe156bc",
+  "deviceReference": "399a50f11970",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "label": "customer-c14-account-burmese",
+  "artifacts": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\smoke\\2026-11-25T16-13-32-699Z-customer-c14-account-burmese",
+  "visibleLabels": [
+    "Tools",
+    "UXI-13B Restaurant A အမှတ်တံဆိပ်",
+    "UXI-13B Restaurant A",
+    "သင့်အကောင့်",
+    "UXI-13B customer",
+    "ဆိုင်အကောင့်",
+    "သင့်လိပ်စာများနှင့် အမှာစာမှတ်တမ်းကို သင့်အကောင့်အတွက် သီးသန့်ထားပါသည်။",
+    "သင့်အမှာစာများ ကြည့်ရန်",
+    "အကောင့် အချက်အလက်",
+    "ဆက်သွယ်ရန် ဖုန်းနံပါတ် · မထည့်ရသေးပါ",
+    "ဆက်သွယ်ရန် အချက်အလက်များနှင့် အကောင့်ဝင်ရန် အတည်ပြုထားသော အချက်အလက်များ သီးခြားဖြစ်ပါသည်။",
+    "အကောင့် အချက်အလက် ပြင်ရန်",
+    "ဘာသာစကား",
+    "မြန်မာ",
+    "ပင်မ",
+    "မီနူး",
+    "ခြင်းတောင်း",
+    "မှာယူမှုများ",
+    "အကောင့်"
+  ],
+  "memorySummary": [
+    "TOTAL   393282   316004    49900       95   548896   214949   182270    28279",
+    "TOTAL PSS:   393282            TOTAL RSS:   548896       TOTAL SWAP PSS:       95"
+  ],
+  "boundary": "Exact installed APK/debug identity and foreground UI captured. Business/Auth/accessibility/performance acceptance requires explicit observed assertions; no push acceptance."
+}

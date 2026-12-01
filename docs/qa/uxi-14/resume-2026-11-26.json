@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-11-26T16:00:04.983Z",
+  "branch": "uxi/13b-local-integration",
+  "head": "9d6627ea7b6193b1940c56e0d37ac19e5a1f7f26",
+  "indexEmpty": true,
+  "postman": {
+    "checked": 7,
+    "mismatches": []
+  },
+  "nativeFiles": {
+    "checked": 80,
+    "mismatches": []
+  },
+  "historicalEvidence": {
+    "checked": 49,
+    "mismatches": []
+  },
+  "migrations": {
+    "checked": 35,
+    "exactOrdered": true
+  },
+  "publicFixtureSecretScan": {
+    "files": 59,
+    "matchingFiles": [],
+    "scope": "Exact private synthetic account email/password matches; no values emitted"
+  }
+}

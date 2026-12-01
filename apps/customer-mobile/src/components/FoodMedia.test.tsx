@@ -55,6 +55,23 @@ describe("safe native public food photos", () => {
     expect(FoodMedia({ uri: next, label: "Dish" }).key).not.toBe(FoodMedia({ uri: "https://media.example.test/old.png", label: "Dish" }).key);
   });
 
+  it.each(["missing", "failed"])("preserves the opaque food pictogram for %s photos without hiding its accessible fallback", state => {
+    const uri = state === "missing" ? null : "https://media.example.test/failed.png";
+    if (state === "failed") {
+      const photo = elements(render(uri)).find(item => item.type === "Image")!;
+      (photo.props.onError as () => void)();
+    }
+    const tree = render(uri);
+    const icon = elements(tree).find(item => item.type === "Image")!;
+    const style = Object.assign({}, ...[icon.props.style].flat()) as Record<string, unknown>;
+    expect(icon.props.source).toBeTruthy();
+    expect(icon.props.accessible).toBe(false);
+    expect(style).toMatchObject({ width: 24, height: 24 });
+    expect(style).not.toHaveProperty("tintColor");
+    expect(elements(tree).some(item => item.props.accessibilityLabel === "Noodles · Photo unavailable")).toBe(true);
+    expect(elements(tree).some(item => item.props.children === "Photo unavailable")).toBe(true);
+  });
+
   it("hides a failed runtime logo while allowing a replacement logo to load", () => {
     const logo = BrandLogo({ uri: "https://media.example.test/logo.png", label: "Restaurant A logo" })!;
     harness.key = String(logo.key);
