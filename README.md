@@ -41,14 +41,6 @@ synthetic journey and stops its application processes. `npm run local:up` keeps 
 running until Ctrl+C. `npm run local:stop` stops only its separately named Supabase
 stack and retains its disposable data. No hosted credentials are needed.
 
-For local Android debug generation, loopback HTTPS Auth and actual synthetic tenant
-binding, use [the UXI-14 Android workflow](docs/uxi-14-android-development.md) and
-[release-candidate evidence](docs/uxi-14-local-release-candidate.md).
-`npm run local:up -- --native-fixtures` additionally checks the real local
-Customer/Operations API delivery and explicit synthetic cash lifecycle and keeps
-synthetic device sign-in inputs in the ignored owned workspace. Installed Android
-and native-provider acceptance are recorded separately from API and export checks.
-
 Provide the variables shown in `.env.example` in your shell or IDE run configuration:
 
 - `SUPABASE_DB_URL`, `SUPABASE_DB_USERNAME`, `SUPABASE_DB_PASSWORD`

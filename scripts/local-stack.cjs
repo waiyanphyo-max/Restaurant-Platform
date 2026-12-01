@@ -161,12 +161,6 @@ async function infrastructure() {
   if (result.code) throw new Error("Local Supabase status unavailable");
   return assertStatus(privateJson(result.stdout));
 }
-async function localStatus() {
-  assertOwned();
-  const result = await supabase(["status", "-o", "json"], { timeout: 30000 });
-  if (result.code) throw new Error("Task-owned local Supabase is not running; use local:infra first");
-  return assertStatus(privateJson(result.stdout));
-}
 async function sql(input) {
   assertOwned();
   const result = await command("docker", ["exec", "-i", `supabase_db_${PROJECT}`, "psql", "-X", "-v", "ON_ERROR_STOP=1", "-U", "supabase_admin", "-d", "postgres", "-At"], { input });
@@ -251,7 +245,7 @@ function webEnvironment(status) {
     NEXT_PUBLIC_SUPABASE_URL: status.API_URL, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: status.PUBLISHABLE_KEY,
     GUEST_LOCAL_INTEGRATION_REGISTRY: path.join(WORK, "guest-registry.json") };
 }
-async function up({ once = false, nativeFixtures = false } = {}) {
+async function up({ once = false } = {}) {
   const report = await preflight();
   if (report.status !== "PASS") { console.log(JSON.stringify(report, null, 2)); throw new Error("Local preflight blocked; resolve dependencies/port conflicts first"); }
   await prepare();
@@ -320,20 +314,8 @@ async function up({ once = false, nativeFixtures = false } = {}) {
       manifest: { ...manifest, apiOrigin: "http://127.0.0.1:8080", adminOrigin: "http://localhost:3001", guestOrigin: "http://127.0.0.1:3000" },
       adminIdentity: identities.admin, privateFixtures: journey.privateFixtures, authOrigin: status.API_URL
     }, { onChild: child => children.push(child) });
-    let nativeApi;
-    if (nativeFixtures) {
-      const { prepareNativeAccounts, runNativeApiJourney } = require("./local-native-journey.cjs");
-      const accounts = await prepareNativeAccounts({ authOrigin: status.API_URL,
-        serviceRoleKey: status.SERVICE_ROLE_KEY ?? status.SECRET_KEY, anonKey: status.PUBLISHABLE_KEY, identities });
-      // Passwords stay in the ignored owned workspace for explicit local device sign-in.
-      // Tokens and Platform Admin credentials are never serialized or put in Android.
-      writeJson(path.join(WORK, "native-accounts.json"), { schemaVersion: 1, purpose: "UXI-14 disposable local device acceptance",
-        tenants: manifest.tenants.map(({ id, slug }) => ({ id, slug })),
-        accounts: Object.fromEntries(Object.entries(accounts).map(([role, { id, email, password }]) => [role, { id, email, password }])) });
-      nativeApi = await runNativeApiJourney({ apiOrigin: "http://127.0.0.1:8080", tenants: manifest.tenants, accounts });
-    }
     const evidence = { status: [web, browser, storage].every(result => result.status === "PASS") ? "PASS" : "FAIL", completedAt: new Date().toISOString(), database: { version: principal.version, role: "uxi13b_server", superuser: false, bypassRls: true, migrations: principal.migrations },
-      api: manifest.evidence ?? journey.evidence, connectivity, uiProvisioning, web, browser, storage, ...(nativeApi ? { nativeApi } : {}),
+      api: manifest.evidence ?? journey.evidence, connectivity, uiProvisioning, web, browser, storage,
       entrypoints: { admin: "http://localhost:3001", api: "http://127.0.0.1:8080", guests: manifest.tenants.map(tenant => ({ id: tenant.id, origin: `http://${tenant.host}:3000`, productId: tenant.productId })) },
       boundary: "Real local Auth/Admin UI provisioning/Spring/Guest HTTP and bounded browser smoke; installed native acceptance separate" };
     writeJson(path.join(WORK, "result.json"), evidence);
@@ -349,11 +331,11 @@ async function main() {
   if (mode === "preflight") { const result = await preflight(); console.log(JSON.stringify(result, null, 2)); process.exitCode = result.status === "PASS" ? 0 : 1; }
   else if (mode === "prepare") { await prepare(); console.log("Disposable CLI workspace prepared; no services started."); }
   else if (mode === "infra") { await prepare(); await infrastructure(); console.log("Disposable Supabase services healthy; credentials withheld."); }
-  else if (mode === "up") { const result = await up({ once: process.argv.includes("--once"), nativeFixtures: process.argv.includes("--native-fixtures") }); if (result?.status !== "PASS") process.exitCode = 1; }
+  else if (mode === "up") { const result = await up({ once: process.argv.includes("--once") }); if (result?.status !== "PASS") process.exitCode = 1; }
   else if (mode === "stop") { assertOwned(); const result = await supabase(["stop"]); if (result.code) throw new Error("Task-owned Supabase stop failed"); console.log("Stopped task-owned Supabase services; disposable volumes retained."); }
-  else throw new Error("Use preflight | prepare | infra | up [--once] [--native-fixtures] | stop");
+  else throw new Error("Use preflight | prepare | infra | up [--once] | stop");
 }
-module.exports = { assertStatus, assertOwned, localStatus, privateJson, migrationInventory, preflight, serverEnvironment, webEnvironment, PORTS, PROJECT };
+module.exports = { assertStatus, privateJson, migrationInventory, preflight, serverEnvironment, webEnvironment, PORTS, PROJECT };
 if (require.main === module) main().catch((error) => {
   if (process.argv[2] === "up") {
     try { assertOwned(); writeJson(path.join(WORK, "result.json"), { status: "FAIL", code: "LOCAL_INTEGRATION_FAILED", ...(error.evidence ? { browser: error.evidence } : {}) }); }

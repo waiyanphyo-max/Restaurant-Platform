@@ -1,8 +1,7 @@
 "use strict";
 
-// Read-only UXI-14 inspection. --devices may start the local ADB daemon; it
-// never starts an emulator, installs tools/apps, changes settings or provider
-// inputs, generates native projects, or evaluates a release.
+// Read-only UXI-13B inspection. This never installs tools, starts adb/emulators,
+// generates native projects, changes provider inputs, or evaluates a release.
 const fs = require("node:fs");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
@@ -62,16 +61,6 @@ function appEnvironment(appDirectory, env) {
   return { ...parsed.env, ...env };
 }
 
-function inspectDevices(output, ok = true) {
-  const states = output.split(/\r?\n/).map(line => line.trim().match(/^\S+\s+(device|unauthorized|offline)(?:\s|$)/)?.[1]).filter(Boolean);
-  return { status: ok && states.includes("device") ? "PASS" : "BLOCKED",
-    authorized: states.filter(state => state === "device").length,
-    unauthorized: states.filter(state => state === "unauthorized").length,
-    offline: states.filter(state => state === "offline").length,
-    reason: !ok ? "ADB enumeration failed" : states.includes("device") ? "Authorized ADB target available; installation remains separate"
-      : states.includes("unauthorized") ? "Operator must unlock the intended test device and authorize USB debugging" : "No authorized ADB target available" };
-}
-
 function inspectProvider(kind, appDirectory, env) {
   const applicationId = getMobileBuildConfig(kind, { MOBILE_ENV: "development", RESTAURANT_SLUG: "starter-fixture",
     PUBLIC_API_BASE_URL: "http://10.0.2.2:8080" }).applicationId;
@@ -101,7 +90,7 @@ function inspectProvider(kind, appDirectory, env) {
       fallback: "MANUAL_ADDRESS" } : { status: "SKIPPED", reason: "No native Customer Maps plugin in Operations." } };
 }
 
-function collectReadiness({ env = process.env, platform = process.platform, repository = root, run = runTool, enumerateDevices = false } = {}) {
+function collectReadiness({ env = process.env, platform = process.platform, repository = root, run = runTool } = {}) {
   const executable = name => platform === "win32" ? `${name}.exe` : name;
   const javaCandidates = [
     ...(env.JAVA_HOME ? [{ file: path.join(env.JAVA_HOME, "bin", executable("java")), source: "JAVA_HOME" }] : []),
@@ -126,8 +115,6 @@ function collectReadiness({ env = process.env, platform = process.platform, repo
   const sdk = inspectSdk(sdkDirectory);
   const adbResult = sdkDirectory ? run(path.join(sdkDirectory, "platform-tools", executable("adb")), ["version"]) : { ok: false, output: "" };
   const adbVersion = adbResult.output.match(/Version (\d+\.\d+\.\d+)/)?.[1] ?? null;
-  const deviceResult = enumerateDevices && sdkDirectory ? run(path.join(sdkDirectory, "platform-tools", executable("adb")), ["devices", "-l"]) : null;
-  const devices = deviceResult ? inspectDevices(deviceResult.output, deviceResult.ok) : { status: "NOT RUN", reason: "Use --devices to query ADB (may start its local daemon)" };
   const emulatorFile = sdkDirectory && path.join(sdkDirectory, "emulator", executable("emulator"));
   const emulatorResult = emulatorFile ? run(emulatorFile, ["-version"]) : { ok: false, output: "" };
   const emulatorVersion = emulatorResult.output.match(/Android emulator version (\d+(?:\.\d+){2,3})/)?.[1] ?? null;
@@ -137,8 +124,8 @@ function collectReadiness({ env = process.env, platform = process.platform, repo
   const accelCode = acceleration.output.match(/accel:\s*(\d+)/)?.[1] ?? null;
   const emulator = { status: emulatorResult.ok && avdCount > 0 && sdk.systemImagePackagesPresent && acceleration.ok ? "PASS" : "BLOCKED",
     version: emulatorVersion, avdCount, acceleration: { status: acceleration.ok ? "PASS" : "BLOCKED", code: accelCode,
-      windowsHypervisorDetected: /Hyper-V detected and Windows Hypervisor Platform is available|WHPX.*installed and usable/i.test(acceleration.output) },
-    smoke: "NOT RUN", reason: "No emulator is started; --devices optionally queries the local ADB daemon." };
+      windowsHypervisorDetected: /Hyper-V detected and Windows Hypervisor Platform is available/.test(acceleration.output) },
+    smoke: "NOT RUN", reason: "This read-only command never starts an emulator or adb server." };
   const nativeProjects = kinds.map(kind => {
     const native = path.join(repository, "apps", `${kind}-mobile`, "android");
     const wrapperVersion = contents(path.join(native, "gradle", "wrapper", "gradle-wrapper.properties"))
@@ -150,25 +137,22 @@ function collectReadiness({ env = process.env, platform = process.platform, repo
     const appDirectory = path.join(repository, "apps", `${kind}-mobile`);
     return inspectProvider(kind, appDirectory, appEnvironment(appDirectory, env));
   });
-  const target = { status: devices.status === "PASS" || emulator.status === "PASS" ? "PASS" : "BLOCKED",
-    source: devices.status === "PASS" ? "AUTHORIZED_ADB_TARGET" : emulator.status === "PASS" ? "AVAILABLE_AVD" : "NONE",
-    installedAcceptance: "NOT RUN" };
-  const blocked = java.status !== "PASS" || sdk.status !== "PASS" || !adbResult.ok || target.status !== "PASS" ||
+  const blocked = java.status !== "PASS" || sdk.status !== "PASS" || !adbResult.ok || emulator.status !== "PASS" ||
     nativeProjects.some(project => project.status !== "PASS") ||
     providers.some(provider => provider.firebase.status !== "PASS" || provider.auth.status !== "PASS");
-  return { milestone: "UXI-14", mode: "READ_ONLY", status: blocked ? "BLOCKED" : "PASS", expected,
-    java, sdk, adb: { status: adbResult.ok ? "PASS" : "BLOCKED", version: adbVersion, deviceEnumeration: devices },
-    emulator, target, nativeProjects, fixtureBindings: fixtureBindings(env), providers,
+  return { milestone: "UXI-13B", mode: "READ_ONLY", status: blocked ? "BLOCKED" : "PASS", expected,
+    java, sdk, adb: { status: adbResult.ok ? "PASS" : "BLOCKED", version: adbVersion, deviceEnumeration: "NOT RUN" },
+    emulator, nativeProjects, fixtureBindings: fixtureBindings(env), providers,
     installedDeviceAcceptance: "NOT RUN", productionReadiness: "NOT RUN" };
 }
 
 if (require.main === module) {
-  if (process.argv.slice(2).some(argument => !["--strict", "--devices"].includes(argument))) {
-    console.error("Usage: node scripts/android-readiness.cjs [--strict] [--devices]");
+  if (process.argv.slice(2).some(argument => argument !== "--strict")) {
+    console.error("Usage: node scripts/android-readiness.cjs [--strict]");
     process.exitCode = 1;
   } else {
     try {
-      const result = collectReadiness({ enumerateDevices: process.argv.includes("--devices") });
+      const result = collectReadiness();
       console.log(JSON.stringify(result, null, 2));
       if (process.argv.includes("--strict") && result.status !== "PASS") process.exitCode = 1;
     } catch {
@@ -178,4 +162,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { collectReadiness, inspectSdk, inspectDevices, fixtureBindings, inspectProvider, appEnvironment };
+module.exports = { collectReadiness, inspectSdk, fixtureBindings, inspectProvider, appEnvironment };
