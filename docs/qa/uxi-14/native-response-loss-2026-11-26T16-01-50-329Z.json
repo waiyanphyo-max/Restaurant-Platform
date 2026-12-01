@@ -1,0 +1,15 @@
+{
+  "acceptanceClass": "INSTALLED_CLIENT_RESPONSE_LOSS_TRANSPORT",
+  "status": "NOT RUN",
+  "processState": "STOPPED",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "upstream": "http://127.0.0.1:8080",
+  "bindAddress": "127.0.0.1",
+  "port": 58080,
+  "droppedResponses": 0,
+  "checkoutRequests": [],
+  "routes": {},
+  "privacy": "No bodies, credentials, bearer tokens or actual request keys recorded",
+  "boundary": "Transport fault observation only; UI receipt, persisted order count and original-key recovery require independent checks",
+  "stoppedAt": "2026-11-28T14:11:35.197Z"
+}

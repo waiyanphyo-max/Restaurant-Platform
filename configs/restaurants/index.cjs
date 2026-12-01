@@ -435,7 +435,13 @@ function getMobileBuildConfig(kind, environmentVariables = process.env, {
     throw new Error("MOBILE_ENV does not match EAS_BUILD_PROFILE");
   }
   const slug = requireSlug(environmentVariables.RESTAURANT_SLUG, "RESTAURANT_SLUG");
-  const restaurant = registry ? registry.get(slug) : listMobileBuildConfigs().find((item) => item.slug === slug);
+  const { readLocalNativeConfigs } = require("./local-native-registry.cjs");
+  const localConfigs = readLocalNativeConfigs(environmentVariables, { fixtures: listDevelopmentFixtures(),
+    validate: validateRestaurantConfig, unique: checkUniqueConfigs });
+  if (localConfigs && registry) throw new Error("native local registry cannot be combined with an alternate registry");
+  if (localConfigs) checkUniqueConfigs([...listMobileBuildConfigs(), ...localConfigs]);
+  const restaurant = localConfigs ? localConfigs.find(item => item.slug === slug)
+    : registry ? registry.get(slug) : listMobileBuildConfigs().find((item) => item.slug === slug);
   if (!restaurant || (restaurant.fixture && environment !== "development" && !inspectFixtureProfiles)) {
     throw new Error("no real restaurant config found for RESTAURANT_SLUG");
   }

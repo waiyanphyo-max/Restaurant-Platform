@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "installed-android-observation-capture",
+  "completedAt": "2026-11-26T15:47:42.634Z",
+  "appKind": "customer",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "apiBaseUrl": "http://127.0.0.1:8080",
+  "fingerprint": "sha256:2dba80377d9fff1ecb3213be8c16023645554e1908026ed28258aebf568ca36f",
+  "installedArtifactSha256": "5e8f3230c634b82c0ff403d9ad23974b675860d0c87b594bb7607cfcdfe156bc",
+  "deviceReference": "399a50f11970",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "label": "customer-resume-home-session",
+  "artifacts": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\smoke\\2026-11-26T15-47-42-621Z-customer-resume-home-session",
+  "visibleLabels": [
+    "Tools",
+    "UXI-13B Restaurant A အမှတ်တံဆိပ်",
+    "UXI-13B Restaurant A",
+    "ဘာစားချင်ပါသလဲ။",
+    "UXI-13B Restaurant A မှ ကြိုဆိုပါတယ်",
+    "ပို့ဆောင်မည့် လိပ်စာ",
+    "UXI-14 local only · Synthetic street · Tamwe · Yangon Region",
+    "လိပ်စာ ပြင်ရန်",
+    "မီးဖိုချောင်မှ လတ်လတ်ဆတ်ဆတ်",
+    "အစားအစာ ရွေးပါ။ ပို့ဆောင်နိုင်မှုကို ငွေရှင်းချိန်တွင် စစ်ဆေးပါ။",
+    "မီနူးကြည့်ရန်",
+    "အထူးရွေးချယ်ထားသည်",
+    "Local A rice",
+    "Local A rice · ဓာတ်ပုံ မရရှိပါ",
+    "၆,၆၀၀ MMK",
+    "ပင်မ",
+    "မီနူး",
+    "ခြင်းတောင်း",
+    "မှာယူမှုများ",
+    "အကောင့်"
+  ],
+  "memorySummary": [
+    "TOTAL   332440   230084    79968      182   478108   190899   169807    16763",
+    "TOTAL PSS:   332440            TOTAL RSS:   478108       TOTAL SWAP PSS:      182"
+  ],
+  "boundary": "Exact installed APK/debug identity and foreground UI captured. Business/Auth/accessibility/performance acceptance requires explicit observed assertions; no push acceptance."
+}

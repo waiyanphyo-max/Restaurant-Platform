@@ -25,7 +25,7 @@ function PhotoSlot({ url, label }: { url: string | undefined; label: string }) {
   const { color } = useUiTheme();
   const fallback = !url || state === "failed";
   return <View style={[styles.slot, { backgroundColor: color.surfaceMuted }]}>
-    {fallback ? <Image source={foodIcon} accessible={false} style={[styles.icon, { tintColor: color.foregroundMuted }]} />
+    {fallback ? <Image source={foodIcon} accessible={false} style={styles.icon} />
       : <Image source={{ uri: url }} resizeMode="cover" accessibilityLabel={label} style={styles.photo}
         onLoad={() => setState("ready")} onError={() => setState("failed")} />}
     {fallback ? <View accessible accessibilityLabel={`${label} · Photo unavailable · ဓာတ်ပုံ မရရှိပါ`} /> : null}

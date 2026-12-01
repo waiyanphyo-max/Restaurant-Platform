@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "installed-android-observation-capture",
+  "completedAt": "2026-11-25T15:49:54.853Z",
+  "appKind": "operations",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "apiBaseUrl": "http://127.0.0.1:8080",
+  "fingerprint": "sha256:1dd65e61658413e9e6fa3f36f82e7f59cc8ae86a90f184ad241297ec30fa4035",
+  "installedArtifactSha256": "9736d23438d0cb76faaf0056f51dd82dfbcbc90d5a21689a6506328e7057f1bb",
+  "deviceReference": "399a50f11970",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "label": "native-owner-reconnected",
+  "artifacts": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\operations-uZPzeB\\smoke\\2026-11-25T15-49-54-842Z-native-owner-reconnected",
+  "visibleLabels": [
+    "There was a problem loading the project.",
+    "This development build encountered the following error:",
+    "java.net.ConnectException: Failed to connect to /127.0.0.1:8081\n\tat okhttp3.internal.connection.RealConnection.connectSocket(RealConnection.kt:297)\n\tat okhttp3.internal.connection.RealConnection.connect(RealConnection.kt:207)\n\tat okhttp3.internal.connection.ExchangeFinder.findConnection(ExchangeFinder.kt:226)\n\tat okhttp3.internal.connection.ExchangeFinder.findHealthyConnection(ExchangeFinder.kt:106)\n\tat okhttp3.internal.connection.ExchangeFinder.find(ExchangeFinder.kt:74)\n\tat okhttp3.internal.connection.RealCall.initExchange$okhttp(RealCall.kt:255)\n\tat okhttp3.internal.connection.ConnectInterceptor.intercept(ConnectInterceptor.kt:32)\n\tat okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:109)\n\tat okhttp3.internal.cache.CacheInterceptor.intercept(CacheInterceptor.kt:95)\n\tat okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:109)\n\tat okhttp3.internal.http.BridgeInterceptor.intercept(BridgeInterceptor.kt:83)\n\tat okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:109)\n\tat okhttp3.internal.http.RetryAndFollowUpInterceptor.intercept(RetryAndFollowUpInterceptor.kt:76)\n\tat okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:109)\n\tat expo.modules.kotlin.devtools.ExpoNetworkInspectOkHttpAppInterceptor.intercept(ExpoNetworkInspectOkHttpInterceptors.kt:64)\n\tat okhttp3.internal.http.RealInterceptorChain.proceed(RealInterceptorChain.kt:109)\n\tat okhttp3.internal.connection.RealCall.getResponseWithInterceptorChain$okhttp(RealCall.kt:201)\n\tat okhttp3.internal.connection.RealCall$AsyncCall.run(RealCall.kt:517)\n\tat java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)\n\tat java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)\n\tat java.lang.Thread.run(Thread.java:1119)\nCaused by: java.net.ConnectException: failed to connect to /127.0.0.1 (port 8081) from /:: (port 39102): connect failed: ECONNREFUSED (Connection refused)\n\tat libcore.io.IoBridge.connect(IoBridge.java:187)\n\tat java.net.PlainSocketImpl.socketConnect(PlainSocketImpl.java:142)\n\tat java.net.AbstractPlainSocketImpl.doConnect(AbstractPlainSocketImpl.java:390)\n\tat java.net.AbstractPlainSocketImpl.connectToAddress(AbstractPlainSocketImpl.java:230)\n\tat java.net.AbstractPlainSocketImpl.connect(AbstractPlainSocketImpl.java:212)\n\tat java.net.SocksSocketImpl.connect(SocksSocketImpl.java:436)\n\tat java.net.Socket.connect(Socket.java:646)\n\tat okhttp3.internal.platform.Platform.connectSocket(Platform.kt:128)\n\tat okhttp3.internal.connection.RealConnection.connectSocket(RealConnection.kt:295)\n\t... 20 more\nCaused by: android.system.ErrnoException: connect failed: ECONNREFUSED (Connection refused)\n\tat libcore.io.Linux.connect(Native Method)\n\tat libcore.io.ForwardingOs.connect(ForwardingOs.java:201)\n\tat libcore.io.BlockGuardOs.connect(BlockGuardOs.java:158)\n\tat libcore.io.ForwardingOs.connect(ForwardingOs.java:201)\n\tat libcore.io.IoBridge.connectErrno(IoBridge.java:201)\n\tat libcore.io.IoBridge.connect(IoBridge.java:179)\n\t... 28 more\n",
+    "Reload",
+    "Go home",
+    "Copy"
+  ],
+  "memorySummary": [
+    "TOTAL   184770   135736    34124       86   312900    54569    34630    15318",
+    "TOTAL PSS:   184770            TOTAL RSS:   312900       TOTAL SWAP PSS:       86"
+  ],
+  "boundary": "Exact installed APK/debug identity and foreground UI captured. Business/Auth/accessibility/performance acceptance requires explicit observed assertions; no push acceptance."
+}

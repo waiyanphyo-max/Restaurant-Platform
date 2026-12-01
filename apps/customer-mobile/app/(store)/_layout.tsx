@@ -64,7 +64,8 @@ function StoreNavigation() {
         return <Pressable key={destination} accessibilityRole="tab" accessibilityLabel={label}
           accessibilityState={{ selected }} onPress={() => router.navigate(`/${destination}`)}
           style={[styles.tab, { minWidth: 64 * Math.max(1, fontScale), backgroundColor: selected ? color.secondary : color.surface }]}>
-          <Image source={icons[destination]} accessible={false} resizeMode="contain" style={[styles.icon, { tintColor: selected ? color.onSecondary : color.foregroundMuted }]} />
+          {/* These approved PNGs include an opaque background; tinting hides their pictograms. */}
+          <Image source={icons[destination]} accessible={false} resizeMode="contain" style={styles.icon} />
           <Text allowFontScaling style={[styles.label, { color: selected ? color.onSecondary : color.foregroundMuted }]}>{label}</Text>
         </Pressable>;
       })}

@@ -1,0 +1,13 @@
+{
+  "resumedLocalDate": "2026-11-25",
+  "status": "PASS",
+  "acceptanceClass": "ACTUAL_LOCAL_DEVELOPMENT_BUNDLE_ONLY",
+  "httpStatus": 200,
+  "bytes": 9631484,
+  "sha256": "29ac1ff74a4ce8df1d3d062f8f86a62d697cc810fa3bdf4ecb8d93e1be5dbc4e",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+  "apiBaseUrl": "http://127.0.0.1:8080",
+  "installedAcceptance": "NOT RUN",
+  "boundary": "Matching isolated Metro metadata and bundle response; native process startup/Auth remain separate"
+}

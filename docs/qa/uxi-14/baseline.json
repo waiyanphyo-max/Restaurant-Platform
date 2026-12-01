@@ -1,0 +1,704 @@
+{
+  "branch": "uxi/13b-local-integration",
+  "head": "9d6627ea7b6193b1940c56e0d37ac19e5a1f7f26",
+  "requestedBaseline": "9d2ee973434bc0318abb54452971e8866c5d0fad",
+  "headTree": "24ab6ed21f0ec6a775aea7cd34e9f635f83acfc3",
+  "requestedTree": "24ab6ed21f0ec6a775aea7cd34e9f635f83acfc3",
+  "initialStatus": [
+    "?? .postman/",
+    "?? postman/"
+  ],
+  "initialIndexEmpty": true,
+  "postman": [
+    {
+      "path": ".postman/resources.yaml",
+      "sha256": "3860fc58fc8851614ad406f3a057cbff5f9c9eac237df43bcc28b8b25ab125f3"
+    },
+    {
+      "path": "postman/collections/RestaurantPlatform/.resources/definition.yaml",
+      "sha256": "f7bd66518b108e9656b925f477b14f288eef984c6761988bfa8a002c0af48b5b"
+    },
+    {
+      "path": "postman/collections/RestaurantPlatform/Create Restaurant By Admin.request.yaml",
+      "sha256": "36fa71c9007ccf7945d99c36e1e9433af0ee516eb90731db4a7d260aebc98b2c"
+    },
+    {
+      "path": "postman/collections/RestaurantPlatform/Login.request.yaml",
+      "sha256": "5ab0b259422a693926b3fb2e8e4bfaca0b6e44233b58e322a28246021d053e5b"
+    },
+    {
+      "path": "postman/collections/RestaurantPlatform/Request OTP from Email.request.yaml",
+      "sha256": "e5947167f40f1b00a4a425fa946ed515b1ab755ec9bedcd84bc751c7e48b7368"
+    },
+    {
+      "path": "postman/environments/Restaurant Local - Private.environment.yaml",
+      "sha256": "baa3eb481e3ebafebfc0c9639a72016e1a4dd3384edc84b1323d2e37bf98576c"
+    },
+    {
+      "path": "postman/globals/workspace.globals.yaml",
+      "sha256": "009d1bd7852c875d2da1ca61711975a7d814b4d7286edca4abc381d0449c9253"
+    }
+  ],
+  "migrations": [
+    {
+      "name": "20261010204938_create_initial_schema.sql",
+      "sha256": "c8374c272867a777001f6013f747fc4473cec204d138565cfb749389b9362ff2"
+    },
+    {
+      "name": "20261016051330_remote_schema.sql",
+      "sha256": "942ade6599a6447cc293df4f002e484fa23ae585ecf85a579e400af9ab88d2ce"
+    },
+    {
+      "name": "20261016052430_revoke_unneeded_table_privileges.sql",
+      "sha256": "758a0abd64f6439fd56778ffb75e2df1678ec5fd29dd76d145fa4ff9b1b25feb"
+    },
+    {
+      "name": "20261021110000_add_default_delivery_driver.sql",
+      "sha256": "d799924d84f5bd05b7ff2070030a4ccc22cf67df64477e9dc951fade31c02586"
+    },
+    {
+      "name": "20261022001000_sync_auth_user_profiles.sql",
+      "sha256": "64aacc560f47263a8ae65455eee98f18fbdbcc4c781dab185e0962e369ff51c6"
+    },
+    {
+      "name": "20261022002000_allow_cancelled_payment_status.sql",
+      "sha256": "ca6ff0cba2919e99676568b31a537e1c3340493f25b8f06146b21c2d13584e7e"
+    },
+    {
+      "name": "20261024083000_add_qr_order_idempotency.sql",
+      "sha256": "a8b50bc408457c6a76f06cba33383844edd5dd2246071a5256bde511c2c49bfe"
+    },
+    {
+      "name": "20261024091000_add_delivery_zone_coverage.sql",
+      "sha256": "e823cd326c5ee6f060328b2533491ce0b000e0f03a340edb4e9e3e08705240bc"
+    },
+    {
+      "name": "20261024100000_add_push_notification_outbox.sql",
+      "sha256": "a0f59116a2401bc1391d4dde032c3adb56d8bdd0660e9ab3c8dd70381e5ab641"
+    },
+    {
+      "name": "20261025120000_add_profile_email_for_member_management.sql",
+      "sha256": "c9e122b0d00e12ae8342cf7179a1c0a88cacd39b09f830a14cfc0191a877f8a8"
+    },
+    {
+      "name": "20261025130000_add_storage_media_fields.sql",
+      "sha256": "a5ee61c25896e945e4b42cfda39706a719f07ecc96a1050782c240015414fc93"
+    },
+    {
+      "name": "20261031090000_add_platform_restaurant_configuration.sql",
+      "sha256": "185a6a124b169bd5c722a590f7a6ec1e7ebaeba97fcd30114b3a4bea100e9f84"
+    },
+    {
+      "name": "20261102090000_accounting_foundation.sql",
+      "sha256": "c8159ab6b974481e0aef71b4a1ee3f696622fc1ff2d72219cb669611bac5c173"
+    },
+    {
+      "name": "20261102091000_accounting_sales.sql",
+      "sha256": "35189f33e9b9dbb4842daa094fc8d339bb3a6c4a3fd0d33a8b2245f350a52ad1"
+    },
+    {
+      "name": "20261102092000_accounting_procurement.sql",
+      "sha256": "e3b8428beb31fe4ad5df56c32ffc2bb7a5e36f7f0844a07ae08f4b9f3743820c"
+    },
+    {
+      "name": "20261102093000_accounting_expenses_cash.sql",
+      "sha256": "7fef9ffbfb5345fcd5a0f5ae2dd8c65c6059941afa7216ace299add2ecf94022"
+    },
+    {
+      "name": "20261102095000_accounting_payment_guard.sql",
+      "sha256": "7bddfc056084cc293631b81becf479585ba60f3007f389d446d09337a79ea4a8"
+    },
+    {
+      "name": "20261102100000_preserve_accounting_policy.sql",
+      "sha256": "ebe9ed6f47404ac3e3e92f71f216b0e0e4b3afc0e836be60cc3e54e55316ca32"
+    },
+    {
+      "name": "20261102101000_accounting_refund_reversals.sql",
+      "sha256": "e142b6099833fc959edac888e1484f46cf4cf93ec77bcdfcd6cc5f117d6a8d7e"
+    },
+    {
+      "name": "20261104100000_add_order_delivery_coordinates.sql",
+      "sha256": "8a00f463b532c2d0fb83bcae87206799347e6c0953127169fefc321034e3cf40"
+    },
+    {
+      "name": "20261107100000_add_customer_delivery_checkout_snapshot.sql",
+      "sha256": "bb056e7a25c92ebcf7ed38b773779ffcbb18987456cca2f3b8a8387b2c008fd3"
+    },
+    {
+      "name": "20261107110000_scope_customer_delivery_push_devices.sql",
+      "sha256": "9e192861d39be962b57ad242eb43e738ffb1576672f6be0ce497c5eae8f80170"
+    },
+    {
+      "name": "20261107120000_record_delivery_stock_reservations.sql",
+      "sha256": "52b985c2a8e29aaab2c0e24013e696958c6f73f63ed0076d2694e757daad7b1e"
+    },
+    {
+      "name": "20261107130000_add_customer_delivery_checkout_keys.sql",
+      "sha256": "ef8b33a4fb515833a4b6c0f28a153faf8411a4d3f97e861d1880e8e4e5d4a60a"
+    },
+    {
+      "name": "20261107140000_enforce_one_customer_address_default.sql",
+      "sha256": "7db6f6fa8b0a32d3823b453643b5f664c12381c41b2dec706a22dfad2ccca663"
+    },
+    {
+      "name": "20261112090000_owner_account_onboarding.sql",
+      "sha256": "d1164925801e528b4952d8506deb53b004a3f6e9728af67ed4ac51aa44dbb238"
+    },
+    {
+      "name": "20261115090000_product_variant_descriptions.sql",
+      "sha256": "724fe540fae4c6eba7375598d3cb199141bc8200a14172c2f2dcc1b3c44a97c4"
+    },
+    {
+      "name": "20261115091000_shopping_planning_separation.sql",
+      "sha256": "fc5d27b0b07a6e5093654223e61ca4a78f90a6c149ae415ce5ff797aa3a463a8"
+    },
+    {
+      "name": "20261116090000_allow_text_only_customer_delivery_checkout.sql",
+      "sha256": "ff544eb3a69452b51c56dd884ccd57eb655f3b5aa476be62ff97d9dd37b39111"
+    },
+    {
+      "name": "20261116100000_add_geographic_master_data.sql",
+      "sha256": "fdc974cc50538fa6459f1837962867c9603023421345d4be135fe38502c5c662"
+    },
+    {
+      "name": "20261116101000_seed_myanmar_geography_v1.sql",
+      "sha256": "3efd0591a129681c3317cbd5f2c8f308a86871852ad275bbe8a510889dcdf5d1"
+    },
+    {
+      "name": "20261116102000_report_legacy_geographic_locations.sql",
+      "sha256": "663415298799215ab5274782366db199acdf7127a89bd29e631df0e8ebe6e407"
+    },
+    {
+      "name": "20261119090000_add_restaurant_runtime_branding.sql",
+      "sha256": "853f7dc25e0fce4550f0ed1b3eb7813d56185ac57aeb37f529d5616b3b94a896"
+    },
+    {
+      "name": "20261119100000_add_restaurant_bootstrap_steps.sql",
+      "sha256": "340ecc84206b6b269cf1da7163745dcd306f9f06b0e55d91e3fdc6f9c775c8f8"
+    },
+    {
+      "name": "20261120100000_add_restaurant_featured_product.sql",
+      "sha256": "c6cdc647991e54315eff91e5ac30d12d2a5a351a6526c8dff4f296b8acada8d4"
+    }
+  ],
+  "preserved": [
+    {
+      "path": "docs/qa/uxi-13b/accepted-ci.json",
+      "sha256": "4c6bccdf10bd7006165e0086f2962edf17aad0f52bd9975e5206c55748fa4e7f"
+    },
+    {
+      "path": "docs/qa/uxi-13b/android-readiness.json",
+      "sha256": "0ad3958714fc15c40bded40471300a741760d02861f440756e5dd8760bda29b5"
+    },
+    {
+      "path": "docs/qa/uxi-13b/baseline.json",
+      "sha256": "3a8fbc307e11b61c65be1430b85229d1c14cce21ff7e4b3abbdf984525123636"
+    },
+    {
+      "path": "docs/qa/uxi-13b/cleanup.json",
+      "sha256": "8acefa42fbc9c3718b0b4db9e51bf54b641052e191a04347c0cfc86a39561d54"
+    },
+    {
+      "path": "docs/qa/uxi-13b/final-preservation.json",
+      "sha256": "e2223be5d00adfcb55a141e56a6c7967a25959b8c4aa0092895806db2f2732cd"
+    },
+    {
+      "path": "docs/qa/uxi-13b/initial-local-journey.json",
+      "sha256": "b71d06eaa46cd400c1c2a6823112411b21c3ca7b0e67ae4d9d2d7a7d78942200"
+    },
+    {
+      "path": "docs/qa/uxi-13b/local-journey-run.log",
+      "sha256": "94cd6e0e3f85c39cedd761929e9f62752516fee4d94a82bc51cd19420bf3c876"
+    },
+    {
+      "path": "docs/qa/uxi-13b/local-journey.json",
+      "sha256": "72997d3c1a645041ab6b43f6340e5c829dc048b2cf6b668d91bcb784dfaa63ee"
+    },
+    {
+      "path": "docs/qa/uxi-13b/local-postgres17-acceptance.json",
+      "sha256": "12916e5d091c6a31aa9b7e2a0a51188014867d4a48c1def681583a2520b914e0"
+    },
+    {
+      "path": "docs/qa/uxi-13b/local-preflight.json",
+      "sha256": "59152e1450202b41a4662971169de4d075b57c77216b21185d5c460077ff7473"
+    },
+    {
+      "path": "docs/qa/uxi-13b/maven-verify.log",
+      "sha256": "5378e370506a20835bdb3c31f95e9a0ca70b9d9e106f32085c0bfec748627485"
+    },
+    {
+      "path": "docs/qa/uxi-13b/scripts-tests.log",
+      "sha256": "d78eb3d70b3361f47293d5a014d874a82b17d88c293fe3fdf82abeac047861a4"
+    },
+    {
+      "path": "docs/qa/uxi-13b/verification-results.json",
+      "sha256": "743ed662551ce3d06d5ef60d26be1a1487f847ce82fa35ad9e4c0f5187a36e84"
+    },
+    {
+      "path": "docs/qa/uxi-13b/verify-frontend.log",
+      "sha256": "977084b02660f3d306b6eac3f537cfd54c964109c589130c5143b407e1ec3893"
+    },
+    {
+      "path": "supabase/migrations/20261010204938_create_initial_schema.sql",
+      "sha256": "c8374c272867a777001f6013f747fc4473cec204d138565cfb749389b9362ff2"
+    },
+    {
+      "path": "supabase/migrations/20261016051330_remote_schema.sql",
+      "sha256": "942ade6599a6447cc293df4f002e484fa23ae585ecf85a579e400af9ab88d2ce"
+    },
+    {
+      "path": "supabase/migrations/20261016052430_revoke_unneeded_table_privileges.sql",
+      "sha256": "758a0abd64f6439fd56778ffb75e2df1678ec5fd29dd76d145fa4ff9b1b25feb"
+    },
+    {
+      "path": "supabase/migrations/20261021110000_add_default_delivery_driver.sql",
+      "sha256": "d799924d84f5bd05b7ff2070030a4ccc22cf67df64477e9dc951fade31c02586"
+    },
+    {
+      "path": "supabase/migrations/20261022001000_sync_auth_user_profiles.sql",
+      "sha256": "64aacc560f47263a8ae65455eee98f18fbdbcc4c781dab185e0962e369ff51c6"
+    },
+    {
+      "path": "supabase/migrations/20261022002000_allow_cancelled_payment_status.sql",
+      "sha256": "ca6ff0cba2919e99676568b31a537e1c3340493f25b8f06146b21c2d13584e7e"
+    },
+    {
+      "path": "supabase/migrations/20261024083000_add_qr_order_idempotency.sql",
+      "sha256": "a8b50bc408457c6a76f06cba33383844edd5dd2246071a5256bde511c2c49bfe"
+    },
+    {
+      "path": "supabase/migrations/20261024091000_add_delivery_zone_coverage.sql",
+      "sha256": "e823cd326c5ee6f060328b2533491ce0b000e0f03a340edb4e9e3e08705240bc"
+    },
+    {
+      "path": "supabase/migrations/20261024100000_add_push_notification_outbox.sql",
+      "sha256": "a0f59116a2401bc1391d4dde032c3adb56d8bdd0660e9ab3c8dd70381e5ab641"
+    },
+    {
+      "path": "supabase/migrations/20261025120000_add_profile_email_for_member_management.sql",
+      "sha256": "c9e122b0d00e12ae8342cf7179a1c0a88cacd39b09f830a14cfc0191a877f8a8"
+    },
+    {
+      "path": "supabase/migrations/20261025130000_add_storage_media_fields.sql",
+      "sha256": "a5ee61c25896e945e4b42cfda39706a719f07ecc96a1050782c240015414fc93"
+    },
+    {
+      "path": "supabase/migrations/20261031090000_add_platform_restaurant_configuration.sql",
+      "sha256": "185a6a124b169bd5c722a590f7a6ec1e7ebaeba97fcd30114b3a4bea100e9f84"
+    },
+    {
+      "path": "supabase/migrations/20261102090000_accounting_foundation.sql",
+      "sha256": "c8159ab6b974481e0aef71b4a1ee3f696622fc1ff2d72219cb669611bac5c173"
+    },
+    {
+      "path": "supabase/migrations/20261102091000_accounting_sales.sql",
+      "sha256": "35189f33e9b9dbb4842daa094fc8d339bb3a6c4a3fd0d33a8b2245f350a52ad1"
+    },
+    {
+      "path": "supabase/migrations/20261102092000_accounting_procurement.sql",
+      "sha256": "e3b8428beb31fe4ad5df56c32ffc2bb7a5e36f7f0844a07ae08f4b9f3743820c"
+    },
+    {
+      "path": "supabase/migrations/20261102093000_accounting_expenses_cash.sql",
+      "sha256": "7fef9ffbfb5345fcd5a0f5ae2dd8c65c6059941afa7216ace299add2ecf94022"
+    },
+    {
+      "path": "supabase/migrations/20261102095000_accounting_payment_guard.sql",
+      "sha256": "7bddfc056084cc293631b81becf479585ba60f3007f389d446d09337a79ea4a8"
+    },
+    {
+      "path": "supabase/migrations/20261102100000_preserve_accounting_policy.sql",
+      "sha256": "ebe9ed6f47404ac3e3e92f71f216b0e0e4b3afc0e836be60cc3e54e55316ca32"
+    },
+    {
+      "path": "supabase/migrations/20261102101000_accounting_refund_reversals.sql",
+      "sha256": "e142b6099833fc959edac888e1484f46cf4cf93ec77bcdfcd6cc5f117d6a8d7e"
+    },
+    {
+      "path": "supabase/migrations/20261104100000_add_order_delivery_coordinates.sql",
+      "sha256": "8a00f463b532c2d0fb83bcae87206799347e6c0953127169fefc321034e3cf40"
+    },
+    {
+      "path": "supabase/migrations/20261107100000_add_customer_delivery_checkout_snapshot.sql",
+      "sha256": "bb056e7a25c92ebcf7ed38b773779ffcbb18987456cca2f3b8a8387b2c008fd3"
+    },
+    {
+      "path": "supabase/migrations/20261107110000_scope_customer_delivery_push_devices.sql",
+      "sha256": "9e192861d39be962b57ad242eb43e738ffb1576672f6be0ce497c5eae8f80170"
+    },
+    {
+      "path": "supabase/migrations/20261107120000_record_delivery_stock_reservations.sql",
+      "sha256": "52b985c2a8e29aaab2c0e24013e696958c6f73f63ed0076d2694e757daad7b1e"
+    },
+    {
+      "path": "supabase/migrations/20261107130000_add_customer_delivery_checkout_keys.sql",
+      "sha256": "ef8b33a4fb515833a4b6c0f28a153faf8411a4d3f97e861d1880e8e4e5d4a60a"
+    },
+    {
+      "path": "supabase/migrations/20261107140000_enforce_one_customer_address_default.sql",
+      "sha256": "7db6f6fa8b0a32d3823b453643b5f664c12381c41b2dec706a22dfad2ccca663"
+    },
+    {
+      "path": "supabase/migrations/20261112090000_owner_account_onboarding.sql",
+      "sha256": "d1164925801e528b4952d8506deb53b004a3f6e9728af67ed4ac51aa44dbb238"
+    },
+    {
+      "path": "supabase/migrations/20261115090000_product_variant_descriptions.sql",
+      "sha256": "724fe540fae4c6eba7375598d3cb199141bc8200a14172c2f2dcc1b3c44a97c4"
+    },
+    {
+      "path": "supabase/migrations/20261115091000_shopping_planning_separation.sql",
+      "sha256": "fc5d27b0b07a6e5093654223e61ca4a78f90a6c149ae415ce5ff797aa3a463a8"
+    },
+    {
+      "path": "supabase/migrations/20261116090000_allow_text_only_customer_delivery_checkout.sql",
+      "sha256": "ff544eb3a69452b51c56dd884ccd57eb655f3b5aa476be62ff97d9dd37b39111"
+    },
+    {
+      "path": "supabase/migrations/20261116100000_add_geographic_master_data.sql",
+      "sha256": "fdc974cc50538fa6459f1837962867c9603023421345d4be135fe38502c5c662"
+    },
+    {
+      "path": "supabase/migrations/20261116101000_seed_myanmar_geography_v1.sql",
+      "sha256": "3efd0591a129681c3317cbd5f2c8f308a86871852ad275bbe8a510889dcdf5d1"
+    },
+    {
+      "path": "supabase/migrations/20261116102000_report_legacy_geographic_locations.sql",
+      "sha256": "663415298799215ab5274782366db199acdf7127a89bd29e631df0e8ebe6e407"
+    },
+    {
+      "path": "supabase/migrations/20261119090000_add_restaurant_runtime_branding.sql",
+      "sha256": "853f7dc25e0fce4550f0ed1b3eb7813d56185ac57aeb37f529d5616b3b94a896"
+    },
+    {
+      "path": "supabase/migrations/20261119100000_add_restaurant_bootstrap_steps.sql",
+      "sha256": "340ecc84206b6b269cf1da7163745dcd306f9f06b0e55d91e3fdc6f9c775c8f8"
+    },
+    {
+      "path": "supabase/migrations/20261120100000_add_restaurant_featured_product.sql",
+      "sha256": "c6cdc647991e54315eff91e5ac30d12d2a5a351a6526c8dff4f296b8acada8d4"
+    }
+  ],
+  "nativeFiles": [
+    {
+      "path": "apps/operations-mobile/android/.gitignore",
+      "sha256": "7639d55a8193d22af47ec678c4c58051d5a61ab5ae8c86131bb5136292738c01"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/build.gradle",
+      "sha256": "047c791af95aea0364f9a90e7b0e1c0a93fafb611da066d61bb74f03c5673a3a"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/debug.keystore",
+      "sha256": "221e0a3106aa4c3ccc154e0a418b55020b3f9ea6e84f92e8749cd9e2f39f5e58"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/google-services.json",
+      "sha256": "2c6a3d6cf7a47877c70532d7ac77415fb6f86bd7956aa19280474ab4d5975779"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/proguard-rules.pro",
+      "sha256": "8bd4d7b69a1d78e8322b459b5e8d48234adce7481df04da34c0140d52ffb367a"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/debug/AndroidManifest.xml",
+      "sha256": "b5e7149e9eeaf20401058f65cabfc13a2fa2524f05d09c5010a6eeccfe2873a1"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/debugOptimized/AndroidManifest.xml",
+      "sha256": "b5e7149e9eeaf20401058f65cabfc13a2fa2524f05d09c5010a6eeccfe2873a1"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/AndroidManifest.xml",
+      "sha256": "5ffd23c49b16fe2804048404e71eb1a9fea7de0cc78d5be5440db5c6cb3b6264"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/java/com/restaurantplatform/santhawtar/operations/dev/MainActivity.kt",
+      "sha256": "ac187ae9f7de0854cec8f393700d4b6066c6364c0f9e87e0dcb9461a3dd76735"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/java/com/restaurantplatform/santhawtar/operations/dev/MainApplication.kt",
+      "sha256": "17ac57b299bf2331dc9bfb4828e3ec2b7e756e5d0f19beb9d92f19165c1e8605"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/drawable-hdpi/splashscreen_logo.png",
+      "sha256": "ae0f1c1b57827f577c27a80a3ac05d71794f8643da72b84891b07658e0c97b37"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/drawable-mdpi/splashscreen_logo.png",
+      "sha256": "49b3f9306f583ca73a1a84c1b2d742d886acb6509d492347f036ebd4f09456f6"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/drawable-xhdpi/splashscreen_logo.png",
+      "sha256": "af05615b2a9bae9c456b2ed207a6a0eed1553f28246a09db2db325bffe5cac21"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/drawable-xxhdpi/splashscreen_logo.png",
+      "sha256": "be4ff0175684c5f16e67589e19aa847346070b6819c81c5444a515ba3bfeeb2f"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/drawable-xxxhdpi/splashscreen_logo.png",
+      "sha256": "271f316053318aa4ae9eb0e3883b0c90e118e608ef325ca52eca4790e9157615"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "sha256": "51fca95679d075ddbe2b9fe7ad2efb5ef545c5770a9ad6cafe8bf610c18c67be"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/drawable/rn_edit_text_material.xml",
+      "sha256": "738e3aaad53180caba1419a6d5db8465a0742662fe59a4bbaf05f1061cbc3390"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp",
+      "sha256": "d563fd89d7c8984d5d02f13e4194093dd96853fd4ba2dce28e1cb8462703d16d"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "sha256": "bea4c5074d18784d1622e4c9a791d7a5bdc15b4bcdb273ee6eb4aec204bd9abf"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp",
+      "sha256": "56ad326edf697c43883609cf13de337bb6ee79044a0619141bb9131834773c5b"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "sha256": "e8df5eb8891c11302db72564c65c11f62d074cd3ff035d1d6cb9941158fca2a2"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp",
+      "sha256": "362ebbb0225b8200a6408c24a3161dc06b5b7612f0a53e37f5888dbccae21fd6"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "sha256": "0b6eb45b2359e3064639c49f773bbd57d940951fad4965efbdfa03d332e84c92"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp",
+      "sha256": "5c8766ba538d76874e98332e5d1ddfd0ae63480697bc52821a55010894332d35"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "sha256": "1c98f2518c072378fb9fb11067cc76484d5c8c9fb8b3d8db9ae9299fd336316b"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp",
+      "sha256": "1b65fd2c7372beaaf78d0e347a532786cc4b4d43dc4a9a150482e332521bf8ce"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "sha256": "9338d028547083ecefee32a5692565c3df9df50e0c24da839f54b6f062aaf0bf"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/values-night/colors.xml",
+      "sha256": "c30a9f37e6b34372e1db8c812d64a18719acf7c52c11ff2f7e5e5ed5e05c2072"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/values/colors.xml",
+      "sha256": "dd6af130ce45ccae5c9251013d85014506ecbd233ed30ea8c5d10176c44a3b46"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/values/strings.xml",
+      "sha256": "0c7302a2cb36cc2c73290c0c16fd97d0686d6c52f00b57cdd3743f8d9e58e67b"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/values/styles.xml",
+      "sha256": "2f5d90f4abc184af9a5ead8e5bf943244daf4e42e8747977266ccb351cd2a537"
+    },
+    {
+      "path": "apps/operations-mobile/android/app/src/main/res/xml/restaurant_network_security.xml",
+      "sha256": "3df09917ea9ccdd3f5125a2e9b4c9e3fad3b20e5bc1c32dc8cb439ab8ec06452"
+    },
+    {
+      "path": "apps/operations-mobile/android/build.gradle",
+      "sha256": "8f87ececf4059dea58cde5f7c238df504630b8ef0ba477f5baa4308312e6782b"
+    },
+    {
+      "path": "apps/operations-mobile/android/gradle.properties",
+      "sha256": "41d98fe06dbaf94eba443646a22989eb5cbde71e8e87f0d3c5414c2d63e0f04c"
+    },
+    {
+      "path": "apps/operations-mobile/android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13"
+    },
+    {
+      "path": "apps/operations-mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "70fa201501995e6f45c0c475def71093f8115849344c48322ca997cfddba8534"
+    },
+    {
+      "path": "apps/operations-mobile/android/gradlew",
+      "sha256": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92"
+    },
+    {
+      "path": "apps/operations-mobile/android/gradlew.bat",
+      "sha256": "982f1b2979dd2d13505c11e92192ab43eef338242ca61587f86f8d7fbc86f67b"
+    },
+    {
+      "path": "apps/operations-mobile/android/local.properties",
+      "sha256": "199a76cecb1b6e7974c72d71e5cd326190c37b2748aba185e97cacf7b231628d"
+    },
+    {
+      "path": "apps/operations-mobile/android/settings.gradle",
+      "sha256": "cdf49ef7911df2745248b712947ee8e2b70dfb202f2fa566d273e8bb99a24ec9"
+    },
+    {
+      "path": "apps/customer-mobile/android/.gitignore",
+      "sha256": "7639d55a8193d22af47ec678c4c58051d5a61ab5ae8c86131bb5136292738c01"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/build.gradle",
+      "sha256": "279de97c2a513a5ad0f13e59f9edbc503b4122e09f404cbb5146a28193e1057b"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/debug.keystore",
+      "sha256": "221e0a3106aa4c3ccc154e0a418b55020b3f9ea6e84f92e8749cd9e2f39f5e58"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/google-services.json",
+      "sha256": "cd249e923171462e3e6a0dbbea2005af906282b3150342f41f720d061a63edba"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/proguard-rules.pro",
+      "sha256": "5f726527cd20b86b88ee0505fd061772c6cea734dfd1f67f7ce77a2747dd5f36"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/debug/AndroidManifest.xml",
+      "sha256": "b5e7149e9eeaf20401058f65cabfc13a2fa2524f05d09c5010a6eeccfe2873a1"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/debugOptimized/AndroidManifest.xml",
+      "sha256": "b5e7149e9eeaf20401058f65cabfc13a2fa2524f05d09c5010a6eeccfe2873a1"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/AndroidManifest.xml",
+      "sha256": "af1d973d943215dca2dfd8e3e0cf38750425a75a9faea1c61e1a88b6f128863e"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/java/com/restaurantplatform/santhawtar/customer/dev/MainActivity.kt",
+      "sha256": "3ed7aeb279f19fb4ec2749c0b6c08842acc7c799576e096efe46eed14e32e15f"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/java/com/restaurantplatform/santhawtar/customer/dev/MainApplication.kt",
+      "sha256": "d46f005056e09792ded396ede154e2adbcdac4f71b8e1fa6735739fc4ef7104a"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/drawable-hdpi/splashscreen_logo.png",
+      "sha256": "1aaee0013314521f0fc05e9204e2c47fdbb93c152ee2dd66d384e39dc9b3a98c"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/drawable-mdpi/splashscreen_logo.png",
+      "sha256": "8748a782c9539a794aba2e89cb4d1ed4011c73b6308790c00180ce3d515e86fc"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/drawable-xhdpi/splashscreen_logo.png",
+      "sha256": "075971c7fb94d6320d393c8b1132ca2192f1c46e080384e845da624300f5d0fe"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/drawable-xxhdpi/splashscreen_logo.png",
+      "sha256": "9fe883f2781cb70aa248793addb21f73d30543b1ea86c0931f6e79c1f02c2dea"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/drawable-xxxhdpi/splashscreen_logo.png",
+      "sha256": "a36e85f7450a1e8e1fffd93c30f6120188e61cd060fa045d3f367d63c5dbd557"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/drawable/ic_launcher_background.xml",
+      "sha256": "51fca95679d075ddbe2b9fe7ad2efb5ef545c5770a9ad6cafe8bf610c18c67be"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/drawable/rn_edit_text_material.xml",
+      "sha256": "738e3aaad53180caba1419a6d5db8465a0742662fe59a4bbaf05f1061cbc3390"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.webp",
+      "sha256": "da97bbf6a0e9c9fc0fc568297b381caa52bfd0a5a638288a61ecfd7270d77989"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "sha256": "c2c012f3fc98f672760cd0c11ef80cb12f43b6616727866dc21489f1aa0dba11"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.webp",
+      "sha256": "7fa2f1bf616593a44a4f0f3f025f1251534439d6351c50dcdbb6e0328be0e5fe"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "sha256": "3c78b9ed6305eca4f8696098c058fba4154ed6cfe88abff7acc30aebf1a11a2b"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.webp",
+      "sha256": "29e9ba2b058df61644c3d993830fefcc4d03d5ed9e13e22f2130f86800d0909f"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "sha256": "103828d3fad94e122c5463257b1bc48e91892a300262d8bd11c3664f1180ca53"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.webp",
+      "sha256": "25c8c753c494cabba5aa354c00580fa012fbcee46fc93d1db18367c8db99655b"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "sha256": "708ad0c51c0522fdcee616cc9bbcfde9239ccd8ddc362d0e78785a322736eabb"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.webp",
+      "sha256": "1ca78dec9aca9ce9ba8a54655a1cace0728949191d21c0ee7113a513a997d704"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "sha256": "0b4f8765d8cc43fd8541006d992455b66ab539ba0956768d7f4167fb5efdbeb4"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/values-night/colors.xml",
+      "sha256": "c30a9f37e6b34372e1db8c812d64a18719acf7c52c11ff2f7e5e5ed5e05c2072"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/values/colors.xml",
+      "sha256": "dd6af130ce45ccae5c9251013d85014506ecbd233ed30ea8c5d10176c44a3b46"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/values/strings.xml",
+      "sha256": "23827425a45b3d925f6c4047991fa9adae6066c72dfc7d3e56a3df2da25945e2"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/values/styles.xml",
+      "sha256": "2f5d90f4abc184af9a5ead8e5bf943244daf4e42e8747977266ccb351cd2a537"
+    },
+    {
+      "path": "apps/customer-mobile/android/app/src/main/res/xml/restaurant_network_security.xml",
+      "sha256": "3df09917ea9ccdd3f5125a2e9b4c9e3fad3b20e5bc1c32dc8cb439ab8ec06452"
+    },
+    {
+      "path": "apps/customer-mobile/android/build.gradle",
+      "sha256": "8f87ececf4059dea58cde5f7c238df504630b8ef0ba477f5baa4308312e6782b"
+    },
+    {
+      "path": "apps/customer-mobile/android/gradle.properties",
+      "sha256": "41d98fe06dbaf94eba443646a22989eb5cbde71e8e87f0d3c5414c2d63e0f04c"
+    },
+    {
+      "path": "apps/customer-mobile/android/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13"
+    },
+    {
+      "path": "apps/customer-mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "70fa201501995e6f45c0c475def71093f8115849344c48322ca997cfddba8534"
+    },
+    {
+      "path": "apps/customer-mobile/android/gradlew",
+      "sha256": "fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92"
+    },
+    {
+      "path": "apps/customer-mobile/android/gradlew.bat",
+      "sha256": "982f1b2979dd2d13505c11e92192ab43eef338242ca61587f86f8d7fbc86f67b"
+    },
+    {
+      "path": "apps/customer-mobile/android/local.properties",
+      "sha256": "199a76cecb1b6e7974c72d71e5cd326190c37b2748aba185e97cacf7b231628d"
+    },
+    {
+      "path": "apps/customer-mobile/android/settings.gradle",
+      "sha256": "eef3513daa1fc13517915ea57c329c3390bc14307feb8fd8af150103b3524bfb"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "completedAt": "2026-11-25T16:00:17.549Z",
+  "status": "PASS",
+  "acceptanceClass": "installed-android-operations-owner-auth-session",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.operations.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "syntheticUserId": "fb857aa1-aaa6-4ac7-af08-b1ec550d4966",
+  "role": "OWNER",
+  "installedArtifactSha256": "9736d23438d0cb76faaf0056f51dd82dfbcbc90d5a21689a6506328e7057f1bb",
+  "nativeAuthOrigin": "https://127.0.0.1:54431",
+  "apiOrigin": "http://127.0.0.1:8080",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "checks": [
+    {
+      "name": "real-synthetic-password-form-submission-and-server-authorized-owner-workspace",
+      "status": "PASS",
+      "evidence": "native-operations-2026-11-25T15-57-04-203Z-native-owner-account-before-logout.json"
+    },
+    {
+      "name": "same-persisted-user-tenant-runtime-branding-and-dashboard",
+      "status": "PASS",
+      "evidence": "native-operations-2026-11-25T15-51-51-030Z-native-owner-runtime-restored.json"
+    },
+    {
+      "name": "authenticated-force-stop-relaunch-session-restoration",
+      "status": "PASS",
+      "evidence": "native-operations-2026-11-25T15-52-53-800Z-native-owner-after-force-stop.json"
+    },
+    {
+      "name": "actual-sign-out-confirmation-and-signed-out-workspace",
+      "status": "PASS",
+      "evidence": "native-operations-2026-11-25T15-58-13-428Z-native-owner-after-logout.json"
+    },
+    {
+      "name": "signed-out-session-persists-after-force-stop-relaunch",
+      "status": "PASS",
+      "evidence": "native-operations-2026-11-25T15-59-06-910Z-native-owner-logout-after-restart.json"
+    }
+  ],
+  "evidence": {
+    "signedOut": "native-operations-2026-11-25T07-35-06-604Z-native-owner-signed-out.json",
+    "authenticated": "native-operations-2026-11-25T15-51-51-030Z-native-owner-runtime-restored.json",
+    "restored": "native-operations-2026-11-25T15-52-53-800Z-native-owner-after-force-stop.json",
+    "navigation": "native-operations-2026-11-25T15-53-34-145Z-native-owner-navigation.json",
+    "profile": "native-operations-2026-11-25T15-57-04-203Z-native-owner-account-before-logout.json",
+    "signedOutAfterLogout": "native-operations-2026-11-25T15-58-13-428Z-native-owner-after-logout.json",
+    "signedOutAfterRestart": "native-operations-2026-11-25T15-59-06-910Z-native-owner-logout-after-restart.json"
+  },
+  "historicalBoundaries": {
+    "osInput": "Initially denied INJECT_EVENTS; operator enabled additional USB input access, then guarded empty field tap and actual native UI inputs passed. Agent changed no device permissions.",
+    "routing": "After USB/long interruption device reverse mappings were empty while host Metro was healthy. Exact task routes8081/8080/54431/3000 restored; app reconnected without reinstall, data reset or tenant reprovisioning."
+  },
+  "regression": {
+    "command": "node --test scripts/local-android-smoke.test.cjs",
+    "passed": 13,
+    "failed": 0,
+    "skipped": 0,
+    "lint": "PASS"
+  },
+  "boundary": "Installed Operations Owner Auth/session checks only. No Manager/Staff/Driver business acceptance, Customer acceptance, financial/delivery actions, push acceptance, direct SecureStore inspection or complete cross-app journey inferred. No credentials or tokens retained in this artifact."
+}

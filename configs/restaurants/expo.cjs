@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { getMobileBuildConfig, validateReleaseEndpoints } = require("./index.cjs");
 const { selectFirebaseAndroid } = require("./firebase-android.cjs");
+const { localAuthHttpsInputs } = require("./local-auth-https.cjs");
 
 function fromApp(appDirectory, relative) {
   return path.relative(appDirectory, path.resolve(__dirname, relative)).split(path.sep).join("/");
@@ -24,7 +25,7 @@ function assetDigest(relative) {
 function configurationDigests(appDirectory) {
   const files = [
     "index.cjs", "expo.cjs", "firebase-android.cjs", "mobile-runtime.ts",
-    "with-network-security.cjs", "with-app-label.cjs", "with-build-fingerprint.cjs"
+    "with-network-security.cjs", "with-app-label.cjs", "with-build-fingerprint.cjs", "local-auth-https.cjs", "local-native-registry.cjs"
   ];
   return {
     registryTooling: Object.fromEntries(files.map((file) => [file,
@@ -65,6 +66,7 @@ function createAndroidExpoConfig(kind, appDirectory, appOptions) {
     const { plugins = [], android = {}, extra = {} } = appOptions(selected, env);
     const notifications = selectFirebaseAndroid(kind, appDirectory, selected.applicationId, env, environment);
     const auth = publicAuthInputs(env);
+    const localAuth = localAuthHttpsInputs(env, environment);
     const allowPrivateLanHttp = environment === "development" && Boolean(env.MOBILE_DEVELOPMENT_API_BASE_URL) &&
       selected.apiBaseUrl.startsWith("http:");
     const cleartextHosts = environment === "development"
@@ -125,6 +127,7 @@ function createAndroidExpoConfig(kind, appDirectory, appOptions) {
       android: { ...android, googleServicesFile: notifications ? assetDigest(path.resolve(appDirectory, notifications.file)) : null },
       extra,
       auth,
+      ...(localAuth ? { localAuth: { origin: localAuth.origin, caSha256: localAuth.caSha256 } } : {}),
       cleartextHosts,
       lockfile: digest(fs.readFileSync(path.resolve(__dirname, "../../package-lock.json"), "utf8").replaceAll("\r\n", "\n"))
     }))}`;
@@ -158,7 +161,7 @@ function createAndroidExpoConfig(kind, appDirectory, appOptions) {
               : {})
           }
         }],
-        [fromApp(appDirectory, "with-network-security.cjs"), { cleartextHosts }],
+        [fromApp(appDirectory, "with-network-security.cjs"), { cleartextHosts, ...(localAuth ? { localAuth } : {}) }],
         ["expo-splash-screen", splash],
         fromApp(appDirectory, "with-app-label.cjs"),
         [fromApp(appDirectory, "with-build-fingerprint.cjs"), { fingerprint }],

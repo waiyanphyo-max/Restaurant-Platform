@@ -38,7 +38,7 @@ describe("counter catalog media", () => {
     (picture.props.onLoad as () => void)(); expect(elements(render(uri)).some(item => item.type === "ActivityIndicator")).toBe(false);
     (picture.props.onError as () => void)(); tree = render(uri);
     const fallback = elements(tree).find(item => item.type === "Image")!;
-    expect((fallback.props.style as object[])[0]).toEqual({ width: 24, height: 24 });
+    expect(Object.assign({}, ...[fallback.props.style].flat())).toEqual({ width: 24, height: 24 });
     expect(elements(tree).some(item => item.props.accessibilityLabel === "Noodles · Photo unavailable · ဓာတ်ပုံ မရရှိပါ")).toBe(true);
     expect(elements(render(null)).some(item => item.props.accessibilityLabel === "Noodles · Photo unavailable · ဓာတ်ပုံ မရရှိပါ")).toBe(true);
   });
@@ -48,5 +48,20 @@ describe("counter catalog media", () => {
     render(next); (old.props.onError as () => void)();
     expect(elements(render(next)).find(item => item.type === "Image")?.props.source).toEqual({ uri: next });
     expect(elements(render(next)).some(item => item.type === "ActivityIndicator")).toBe(true);
+  });
+  it.each(["missing", "failed"])("preserves the opaque food pictogram for %s photos and keeps the unavailable-photo label", state => {
+    const uri = state === "missing" ? null : "https://media.example.test/failed.png";
+    if (state === "failed") {
+      const photo = elements(render(uri)).find(item => item.type === "Image")!;
+      (photo.props.onError as () => void)();
+    }
+    const tree = render(uri);
+    const icon = elements(tree).find(item => item.type === "Image")!;
+    const style = Object.assign({}, ...[icon.props.style].flat()) as Record<string, unknown>;
+    expect(icon.props.source).toBeTruthy();
+    expect(icon.props.accessible).toBe(false);
+    expect(style).toMatchObject({ width: 24, height: 24 });
+    expect(style).not.toHaveProperty("tintColor");
+    expect(elements(tree).some(item => item.props.accessibilityLabel === "Noodles · Photo unavailable · ဓာတ်ပုံ မရရှိပါ")).toBe(true);
   });
 });

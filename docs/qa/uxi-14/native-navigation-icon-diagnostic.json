@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-25",
+  "timezone": "Asia/Bangkok",
+  "finding": "UXI14-V01",
+  "status": "SOURCE_FIXED_DEVICE_RECHECK_PENDING",
+  "scope": "Installed Operations navigation icon rendering",
+  "observed": "Today, Orders, Delivery and More artwork slots render solid squares; labels remain visible",
+  "reproducedCaptures": [
+    "native-operations-2026-11-25T15-51-51-030Z-native-owner-runtime-restored.json",
+    "native-operations-2026-11-25T15-52-53-800Z-native-owner-after-force-stop.json"
+  ],
+  "reference": "figma/o01.png",
+  "component": "apps/operations-mobile/app/(workspace)/_layout.tsx",
+  "callsite": "Local PNG Images at lines84-85 receive semantic tintColor",
+  "diagnosis": "Every pixel in the four PNGs is opaque; Image.tintColor therefore colors the whole24x24 bitmap rather than only the icon strokes",
+  "inspection": "Read-only PNG chunk/zlib/filter decoding with existing Node built-ins; no image/dependency modification",
+  "assets": [
+    { "file": "apps/operations-mobile/assets/uxi/home.png", "sha256": "0cba923ccdc019890ca137ec8d5a40705b8b1b7758127cba57a4daabd1a87dec", "width": 24, "height": 24, "colorType": 6, "bitDepth": 8, "minimumAlpha": 255, "maximumAlpha": 255, "transparentPixels": 0, "isolatedCopyMatches": true },
+    { "file": "apps/operations-mobile/assets/uxi/orders.png", "sha256": "270b61938a996751b77bf02639ef4b4c82017d52e8d4f382316fca47fa217b4c", "width": 24, "height": 24, "colorType": 6, "bitDepth": 8, "minimumAlpha": 255, "maximumAlpha": 255, "transparentPixels": 0, "isolatedCopyMatches": true },
+    { "file": "apps/operations-mobile/assets/uxi/delivery.png", "sha256": "712736ff61bd354b6cc6e8f120f759e6681ea640545a28a117b9e393ea8ce22f", "width": 24, "height": 24, "colorType": 6, "bitDepth": 8, "minimumAlpha": 255, "maximumAlpha": 255, "transparentPixels": 0, "isolatedCopyMatches": true },
+    { "file": "apps/operations-mobile/assets/uxi/more.png", "sha256": "e34168cb6100e69f97fa4641c51f97e3091d8faf3b8640af446e660bd7263e7d", "width": 24, "height": 24, "colorType": 6, "bitDepth": 8, "minimumAlpha": 255, "maximumAlpha": 255, "transparentPixels": 0, "isolatedCopyMatches": true }
+  ],
+  "disposition": "Component owner approved removing only native tab Image.tintColor in both app layouts; original opaque artwork, selected semantic background/text, accessibility and routes retained. Corrected installed capture required before closure",
+  "changedLayouts": ["apps/operations-mobile/app/(workspace)/_layout.tsx", "apps/customer-mobile/app/(store)/_layout.tsx"],
+  "customerBoundary": "Customer home/menu/cart/orders/account source PNGs are also24x24 RGBA with alpha255 throughout and the same tint callsite existed. No installed Customer pre-fix rendering has been captured; its change addresses the confirmed shared source contract",
+  "customerInstalledRecheck": { "status": "PASS", "reviewedAt": "2026-11-26", "evidence": "native-customer-visual-selection.json", "observation": "Distinct Home/Menu/Cart/Orders/Account pictograms visible in actual post-fix Customer screens; original asset colors and tenant selection styling retained" },
+  "operationsInstalledRecheck": "PENDING authenticated post-fix capture; historical Operations dashboard captures reproduce the pre-fix issue",
+  "regressionFiles": ["apps/operations-mobile/src/navigation/layout.test.tsx", "apps/customer-mobile/src/navigation/routes.test.tsx"],
+  "sourceVerification": "native-navigation-fix-verification.json",
+  "assetsUnchanged": true,
+  "fourOwnedStagesUpdated": true,
+  "sourceChangedByReviewer": true,
+  "deviceInputByReviewer": false
+}

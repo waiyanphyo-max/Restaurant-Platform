@@ -1,0 +1,21 @@
+[
+  {
+    "status": "BLOCKED",
+    "historical": true,
+    "step": "INITIAL_DEVICE_INSTALL",
+    "reason": "INSTALL_FAILED_VERIFICATION_FAILURE",
+    "signatureVerification": "SDK apksigner APK Signature Scheme v2 PASS",
+    "verificationSettingsChanged": false,
+    "log": ".local-integration/android/customer-iRDhQd/install.log"
+  },
+  {
+    "status": "PASS",
+    "step": "DEBUG_INSTALL_AND_LAUNCH_COMMANDS",
+    "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+    "resumed": true,
+    "logs": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\install-attempt-XNcv5Y",
+    "skippedVerifiedInstall": false,
+    "boundary": "Package path and exact local development-client launch commands succeeded. UI/Auth/business/device/provider acceptance still requires observation.",
+    "completedAt": "2026-11-25T16:07:38.721Z"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-25",
+  "timezone": "Asia/Bangkok",
+  "finding": "UXI14-V01",
+  "sourceFix": "PASS",
+  "installedRecheck": "PENDING",
+  "customerInstalledRecheck": { "status": "PASS", "evidence": "native-customer-visual-selection.json", "boundary": "Actual Customer post-fix pictograms visible; no pre-fix Customer capture" },
+  "operationsInstalledRecheck": "PENDING authenticated post-fix capture",
+  "change": "Removed native Image.tintColor only from existing opaque tab PNGs in Operations and Customer; artwork, routes, accessible labels, selected tenant backgrounds and text retained",
+  "assetsChanged": false,
+  "dependenciesChanged": false,
+  "nativeConfigOrApplicationIdsChanged": false,
+  "tests": [
+    { "command": "npm exec -w @restaurant-platform/operations-mobile -- vitest run src/navigation/layout.test.tsx", "status": "PASS", "exitCode": 0, "tests": 2, "failures": 0, "skipped": 0 },
+    { "command": "npm exec -w @restaurant-platform/customer-mobile -- vitest run src/navigation/routes.test.tsx", "status": "PASS", "exitCode": 0, "tests": 36, "failures": 0, "skipped": 0 }
+  ],
+  "newRegressionCases": 4,
+  "targetedCasesExecuted": 38,
+  "typecheck": { "command": "npm run typecheck -w @restaurant-platform/operations-mobile -w @restaurant-platform/customer-mobile", "status": "PASS", "exitCode": 0 },
+  "lint": { "command": "npm exec -- eslint <Operations layout and layout.test.tsx> <Customer layout and routes.test.tsx>", "status": "PASS", "exitCode": 0, "files": 4 },
+  "staging": {
+    "ownershipAndPriorContentChecked": true,
+    "unreviewedEditsOverwritten": false,
+    "directories": ["operations-uZPzeB", "operations-7hmfPc", "customer-iRDhQd", "customer-vIeJNF"],
+    "operationsLayoutSha256": "6b83bbdf8188f7620ef58ac98a27e7fb88750a8796caade224a95c16b4b48dd8",
+    "customerLayoutSha256": "056a11035c7aa96183c89e50fc08777087bbe6bcefc36298080a590b4bb61673",
+    "metroRestartByReviewer": false,
+    "deviceInputByReviewer": false
+  },
+  "documentation": "Both assets/uxi README tint descriptions corrected with component-owner authorization; no image bytes altered",
+  "boundary": "Focused source checks only. Existing full root/backend/database/web/export results were not rerun. Corrected installed screenshots are required before closing the native visual finding; no Customer pre-fix installed capture is inferred"
+}

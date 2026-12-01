@@ -18,6 +18,13 @@ npm run android -w @restaurant-platform/customer-mobile
 
 The starter export uses an explicit development fixture and produces an Android Hermes JavaScript bundle. `android` generates and builds a development client with the installed Android SDK/JDK and an emulator or device. `npm run start:customer` starts Metro for that client. Maps, notification and package configuration changes require a rebuilt native binary. Use the development client for device acceptance. EAS development produces an internal APK, staging an internal APK, and production an AAB. Build/publish services and Play upload are manual release steps.
 
+UXI-14 local acceptance uses the [isolated Android workflow](../../docs/uxi-14-android-development.md),
+preserving this existing native tree. Its actual disposable server UUIDs receive
+separate debug package identities. An authorized USB device can use ADB reverse
+for the explicitly permitted local development HTTP API while Spring stays on
+loopback; Auth uses validated local HTTPS. This development exception grants no
+staging/production HTTP or notification-provider acceptance.
+
 The inspected SDK 58 native template resolves Gradle 9.4.1, Android compile SDK 37, target SDK 36, build-tools 37.0.0 and NDK 27.1.12297006 (minimum Android API 24). Local native assembly needs those SDK components and JDK 21; a machine with only Android 36.1 installed cannot validate this build without obtaining the missing components. Keep the restaurant/API environment values set during both prebuild and Gradle assembly. Do not lower native dependency versions merely to match an older local SDK.
 
 ## Google Maps configuration

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "installed-android-observation-capture",
+  "completedAt": "2026-11-26T15:49:41.065Z",
+  "appKind": "customer",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "apiBaseUrl": "http://127.0.0.1:8080",
+  "fingerprint": "sha256:2dba80377d9fff1ecb3213be8c16023645554e1908026ed28258aebf568ca36f",
+  "installedArtifactSha256": "5e8f3230c634b82c0ff403d9ad23974b675860d0c87b594bb7607cfcdfe156bc",
+  "deviceReference": "399a50f11970",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "label": "customer-profile-edit-current",
+  "artifacts": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\smoke\\2026-11-26T15-49-41-036Z-customer-profile-edit-current",
+  "visibleLabels": [
+    "Tools",
+    "UXI-13B Restaurant A အမှတ်တံဆိပ်",
+    "UXI-13B Restaurant A",
+    "အကောင့် အချက်အလက် ပြင်သည့်အခါ အင်္ဂလိပ် သို့မဟုတ် မြန်မာဘာသာ ရွေးနိုင်ပါသည်။",
+    "အိမ်လိပ်စာ",
+    "အိမ်လိပ်စာ မသိမ်းရသေးပါ။ အဆင်ပြေသည့်အခါ ထည့်နိုင်ပါသည်။",
+    "အိမ်လိပ်စာ ထည့်ရန်",
+    "UXI-14 local only · ပုံသေ",
+    "Synthetic Customer, 14, Synthetic street, Tamwe, Yangon Region",
+    "UXI-14 local only ကြည့်ရန် သို့မဟုတ် ပြင်ရန်",
+    "သိမ်းထားသော လိပ်စာ ဖျက်ရန်",
+    "နောက်ထပ် လိပ်စာ ထည့်ရန်",
+    "အသိပေးချက်များ",
+    "ပင်မ",
+    "မီနူး",
+    "ခြင်းတောင်း",
+    "မှာယူမှုများ",
+    "အကောင့်"
+  ],
+  "memorySummary": [
+    "TOTAL   342135   242988    74488      119   491352   195712   174264    17144",
+    "TOTAL PSS:   342135            TOTAL RSS:   491352       TOTAL SWAP PSS:      119"
+  ],
+  "boundary": "Exact installed APK/debug identity and foreground UI captured. Business/Auth/accessibility/performance acceptance requires explicit observed assertions; no push acceptance."
+}

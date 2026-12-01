@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-11-28T14:11:38.791Z",
+  "acceptanceClass": "ADB_TRANSPORT_READINESS",
+  "status": "BLOCKED",
+  "devices": [],
+  "operatorAction": "Reconnect the same authorized test device, unlock it and approve USB debugging if prompted",
+  "nativeRemaining": "Owner price/theme and connected checkout/delivery/COD, B install/isolation and remaining accessibility/role checks not executed after loss of ADB",
+  "scope": "No USB security, verification, certificate, data or account settings changed"
+}

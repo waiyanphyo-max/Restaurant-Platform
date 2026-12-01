@@ -1,0 +1,8 @@
+[
+  {
+    "status": "FAIL",
+    "scope": "First opt-in native API runner",
+    "reason": "New runner attempted GET on write-only authenticated branding route; actual server returned405. Corrected runner to canonical public branding GET. No Spring or security contract changed.",
+    "boundary": "Existing local stages completed before the new runner stopped; no aggregate PASS claimed. No delivery checkout or cash event reached in this attempt. Existing synthetic records retained."
+  }
+]

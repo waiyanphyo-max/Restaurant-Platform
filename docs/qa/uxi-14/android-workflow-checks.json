@@ -1,0 +1,32 @@
+{
+  "milestone": "UXI-14",
+  "acceptanceClass": "LOCAL_ANDROID_WORKFLOW_SOURCE_ONLY",
+  "status": "PASS",
+  "recordedAt": "2026-11-25T16:08:45.365Z",
+  "tests": {
+    "command": "node --test scripts/local-android.test.cjs",
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "command": "npx eslint scripts/local-android.cjs scripts/local-android-glob.cjs scripts/local-android.test.cjs",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "coverage": [
+    "Windows Android source glob compatibility",
+    "Installed Expo host resolver with offline environment and fixed per-kind loopback ports",
+    "Exact disposable package/scheme and fixed dev-client URL guards",
+    "Install resume absent-package, single-base-APK and exact-device-hash gates",
+    "Server-secret/provider/release environment exclusion",
+    "Active native/provider source preservation during copy",
+    "Active-directory and EAS/staging/production command rejection"
+  ],
+  "sourceHashes": {
+    "scripts/local-android.cjs": "030e188b20bef8121d3db161616764d6333c3ebe83f8b128da7db9c1fbd15ff6",
+    "scripts/local-android-glob.cjs": "ae08b8142c47ad1486475dcaee0d115b36d1113c22fe0cd71f8f32fa7eb8fec0",
+    "scripts/local-android.test.cjs": "7d0ad7483ecda59c3c701eade78b291f916ddf7624cf3582e17af9994a1c45b1"
+  },
+  "installedDevice": "SEPARATE EVIDENCE"
+}

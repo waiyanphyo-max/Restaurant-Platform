@@ -1,0 +1,95 @@
+{
+  "milestone": "UXI-14",
+  "acceptanceClass": "INDEPENDENT_LOCAL_AUTH_SPRING_READS",
+  "status": "PASS",
+  "mode": "detail",
+  "capturedAt": "2026-11-28T14:15:11.827Z",
+  "businessMethods": [
+    "GET"
+  ],
+  "springRequests": 6,
+  "privacy": "No emails, phones, addresses, credentials, tokens or request keys serialized",
+  "tenant": "A",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "order": {
+    "id": "ef971b84-5014-4b18-85ee-96d044221514",
+    "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+    "customerId": "99a3f488-c022-41dd-ba84-63827b859915",
+    "createdByUserId": "99a3f488-c022-41dd-ba84-63827b859915",
+    "orderType": "DELIVERY",
+    "orderChannel": "CUSTOMER_APP",
+    "status": "COMPLETED",
+    "subtotal": 7100,
+    "deliveryFee": 1000,
+    "totalAmount": 8100,
+    "createdAt": "2026-11-24T15:17:39.941301Z",
+    "updatedAt": "2026-11-24T15:17:40.882287Z",
+    "availableActions": [],
+    "items": [
+      {
+        "id": "d1b959d2-0ad0-46a1-b8b3-aaba14a79b85",
+        "productId": "b68fd956-33c0-49ed-b61b-2e49a4c9e5fc",
+        "variantId": "65f08427-adea-443f-a0ae-5864f436076e",
+        "quantity": 1,
+        "unitPrice": 6600,
+        "subtotal": 7100,
+        "modifiers": [
+          {
+            "id": "822f516f-7ce9-4b6b-996d-257ed49ec1a9",
+            "modifierOptionId": "8322a11b-fdef-4afb-9aed-99ecb0ca7a0f",
+            "quantity": 1,
+            "additionalPrice": 500
+          }
+        ]
+      }
+    ]
+  },
+  "payments": [
+    {
+      "id": "987c4ef7-e7be-4189-91fa-7e354aa3a122",
+      "orderId": "ef971b84-5014-4b18-85ee-96d044221514",
+      "method": "CASH_ON_DELIVERY",
+      "status": "PAID",
+      "amount": 8100,
+      "paidAt": "2026-11-24T15:17:40.895159Z",
+      "createdAt": "2026-11-24T15:17:39.963941Z"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "0d282102-68d6-4f0f-bb4a-b36808e8f459",
+      "orderId": "ef971b84-5014-4b18-85ee-96d044221514",
+      "status": "DELIVERED",
+      "orderStatus": "COMPLETED",
+      "driverUserId": "192a6d0a-dc36-4bf5-93ca-2cd21dda373e",
+      "totalAmount": 8100,
+      "assignedAt": "2026-11-24T15:17:40.579014Z",
+      "pickedUpAt": "2026-11-24T15:17:40.690837Z",
+      "deliveredAt": "2026-11-24T15:17:40.895159Z",
+      "updatedAt": "2026-11-24T15:17:40.882287Z"
+    }
+  ],
+  "cashbookEvents": [
+    {
+      "id": "987c4ef7-e7be-4189-91fa-7e354aa3a122",
+      "source": "SALE_RECEIPT",
+      "sourceId": "ef971b84-5014-4b18-85ee-96d044221514",
+      "signedAmount": "8100",
+      "recordedBy": "192a6d0a-dc36-4bf5-93ca-2cd21dda373e",
+      "occurredAt": "2026-11-24T15:17:40.895159Z"
+    }
+  ],
+  "actorIds": {
+    "ownerA": "fb857aa1-aaa6-4ac7-af08-b1ec550d4966",
+    "ownerB": "66d944bd-580f-4668-9729-173309d8b43a",
+    "manager": "2aabc84b-c438-4778-92a7-8d4095b013c1",
+    "staff": "9044e356-c444-4758-93a2-746d33d30d79",
+    "driver": "192a6d0a-dc36-4bf5-93ca-2cd21dda373e",
+    "customer": "99a3f488-c022-41dd-ba84-63827b859915",
+    "otherCustomer": "4908d7e5-0a13-45cb-bb0d-93c513d7befa"
+  },
+  "cashbookDateRange": {
+    "from": "2026-11-24",
+    "to": "2026-11-29"
+  }
+}

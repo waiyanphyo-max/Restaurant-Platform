@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "acceptanceClass": "installed-android-observation-capture",
+  "completedAt": "2026-11-26T15:52:12.318Z",
+  "appKind": "customer",
+  "applicationId": "dev.restaurantplatform.local.t7aa157b0ee5c4d3a8c5040c1deb0a219.customer.dev",
+  "restaurantId": "7aa157b0-ee5c-4d3a-8c50-40c1deb0a219",
+  "apiBaseUrl": "http://127.0.0.1:8080",
+  "fingerprint": "sha256:2dba80377d9fff1ecb3213be8c16023645554e1908026ed28258aebf568ca36f",
+  "installedArtifactSha256": "5e8f3230c634b82c0ff403d9ad23974b675860d0c87b594bb7607cfcdfe156bc",
+  "deviceReference": "399a50f11970",
+  "notifications": "DISABLED_DEVELOPMENT_FIXTURE_ONLY",
+  "label": "customer-c02-product-required",
+  "artifacts": "C:\\RestaurantManagementSystem\\Restaurant-Platform\\.local-integration\\android\\customer-iRDhQd\\smoke\\2026-11-26T15-52-12-294Z-customer-c02-product-required",
+  "visibleLabels": [
+    "Tools",
+    "UXI-13B Restaurant A logo",
+    "UXI-13B Restaurant A",
+    "Local A rice",
+    "Local A rice · Photo unavailable",
+    "Photo unavailable",
+    "Choose a variant",
+    "Required · choose one",
+    "Large · 6,600 MMK",
+    "Spice",
+    "Required",
+    "Choose 1",
+    "Selected · 0",
+    "Mild",
+    "+ 500 MMK",
+    "Home",
+    "Menu",
+    "Cart",
+    "Orders",
+    "Account"
+  ],
+  "memorySummary": [
+    "TOTAL   349521   250088    74788      119   498732   201024   181451    16103",
+    "TOTAL PSS:   349521            TOTAL RSS:   498732       TOTAL SWAP PSS:      119"
+  ],
+  "boundary": "Exact installed APK/debug identity and foreground UI captured. Business/Auth/accessibility/performance acceptance requires explicit observed assertions; no push acceptance."
+}

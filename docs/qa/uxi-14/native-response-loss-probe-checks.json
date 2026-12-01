@@ -1,0 +1,31 @@
+{
+  "milestone": "UXI-14",
+  "acceptanceClass": "RESPONSE_LOSS_PROBE_SOURCE_ONLY",
+  "status": "PASS",
+  "recordedAt": "2026-11-28T14:14:04.225Z",
+  "retainedResults": true,
+  "tests": {
+    "command": "node --test scripts/local-android-network.test.cjs",
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "command": "npx eslint scripts/local-android-network.cjs scripts/local-android-network.test.cjs",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "coverage": [
+    "Fixed loopback Host/path restrictions",
+    "Single deliberate committed-response loss",
+    "Complete same-key transport response required",
+    "Truncated201 response cannot pass",
+    "Client reset cannot pass or leave an unhandled stream",
+    "Checkout body bytes and key preserved without recording them"
+  ],
+  "sourceHashes": {
+    "scripts/local-android-network.cjs": "a0166c60396ae42aa37c34c024c3f5a1bfd843d1ee602026b24ac6b95f94cdb7",
+    "scripts/local-android-network.test.cjs": "1ef6f5fba87467cf5d56123708ed747fed0da3e1d15f0e401033c9d56be5b547"
+  },
+  "boundary": "Source regression checks only; no installed checkout, UI recovery or persisted duplicate-count acceptance inferred."
+}

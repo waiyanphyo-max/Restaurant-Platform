@@ -1,0 +1,41 @@
+{
+  "completedAt": "2026-11-24T15:00:17.291Z",
+  "origin": "https://127.0.0.1:54431",
+  "upstream": "http://127.0.0.1:54321/auth/v1",
+  "bindAddress": "127.0.0.1",
+  "caSha256": "2965580f805aa840227c1ca17bf871cd666eaad172b8199c8193604611a92538",
+  "certificateExpiresAt": "Dec  1 14:54:40 2026 GMT",
+  "trustStoreChanges": false,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "untrusted-ca-rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "validated-local-tls-password-sign-in-original-issuer",
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-session-restoration-and-server-user-validation",
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-session-refresh",
+      "status": "PASS"
+    },
+    {
+      "name": "sdk-local-sign-out-clears-session",
+      "status": "PASS"
+    }
+  ],
+  "boundary": "Real local TLS/Supabase SDK transport and in-memory persistence; Android SecureStore/device restoration remains separate",
+  "securityRegression": {
+    "command": "node --test scripts/local-auth-https.test.cjs",
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "context": "authorized host executable access; no trust-store changes"
+  },
+  "nativeDeviceAcceptance": "NOT RUN by HTTPS transport check"
+}
